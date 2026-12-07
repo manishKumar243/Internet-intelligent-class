@@ -1,0 +1,15 @@
+{
+  "name": "Internet Intelligent Class",
+  "short_name": "IIC Class",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#eef2ff",
+  "theme_color": "#4a00e0",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
