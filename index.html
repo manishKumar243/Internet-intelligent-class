@@ -1,101 +1,38 @@
 <!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IIC - गाँव वाला स्कूल</title>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IIC - Auto School</title>
 <style>
-body{font-family:sans-serif;text-align:center;background:#FFF3E0;margin:0;padding:15px}
-img{width:110px;border-radius:20px}
-h1{color:#E65100;font-size:23px}
-p{font-size:18px}
-button{width:92%;padding:16px;margin:6px;font-size:20px;border:none;border-radius:15px;background:#FF9800;color:white;font-weight:bold}
-button:nth-child(even){background:#4CAF50}
-#speakBtn{background:#2196F3}
-#micBtn{background:#E53935}
-#storyBtn{background:#9C27B0}
-#classPage{display:none}
-.big{font-size:80px}
-.small{font-size:16px;background:#607D8B}
-</style>
-</head>
-<body>
+body{font-family:sans-serif;background:#FFF3E0;text-align:center;margin:0;padding:15px}
+h1{color:#E65100}.box{background:white;border-radius:15px;padding:20px;margin:10px;box-shadow:0 4px 10px #ccc}
+button{width:90%;padding:15px;margin:8px;font-size:20px;border:none;border-radius:12px;background:#FF9800;color:white;font-weight:bold}
+.green{background:#2E7D32}.red{background:#E53935}
+#classPage{display:none}.emoji{font-size:100px}
+</style></head><body>
+
 <div id="home">
-<img src="logo.png">
-<h1>Internet Intelligent Class</h1>
-<p>गाँव वाला स्कूल - Nursery से 12 तक</p>
-<button id="speakBtn" onclick="bolo()">🔊 बोल कर सुनो - दबाओ तो बोलेगा</button>
-<button id="micBtn" onclick="micBolo()">🎤 माइक - दबा के बोलो किस क्लास में हो?</button>
-<button id="storyBtn" onclick="kahani()">📖 कहानी सुनो</button>
-<button onclick="openClass('Nursery')">🌈 Nursery</button>
-<button onclick="openClass('LKG')">🎈 LKG</button>
-<button onclick="openClass('UKG')">🧸 UKG</button>
-<button onclick="openClass('Class 1')">📚 Class 1</button>
-<button onclick="openClass('Class 2')">✏️ Class 2</button>
-<button onclick="openClass('Class 3')">📖 Class 3</button>
-<button onclick="openClass('Class 4')">🔬 Class 4</button>
-<button onclick="openClass('Class 5')">🎓 Class 5</button>
-<button onclick="openClass('Class 6')">📘 Class 6</button>
-<button onclick="openClass('Class 7')">📗 Class 7</button>
-<button onclick="openClass('Class 8')">📙 Class 8</button>
-<button onclick="openClass('Class 9')">🧪 Class 9</button>
-<button onclick="openClass('Class 10')">📐 Class 10</button>
-<button onclick="openClass('Class 11')">💻 Class 11</button>
-<button onclick="openClass('Class 12')">🏆 Class 12</button>
+<h1>🌐 Internet Intelligent Class</h1>
+<div class="box"><h2>गाँव वाला ऑटो स्कूल</h2><p>क्लास दबाओ, बाकी सब अपने आप होगा</p></div>
+<div id="btns"></div>
 </div>
 
 <div id="classPage">
-<h1 id="classTitle">Nursery</h1>
-<div class="big" id="emoji">🥭</div>
-<h2 id="lesson">A से आम</h2>
-<p id="lessonDesc">देखो बेटा, ये आम है</p>
-<button onclick="padhao()">📖 1. पढ़ाओ</button>
-<button onclick="bulwao()">🗣️ 2. मेरे साथ बोलो</button>
-<button onclick="pucho()">❓ 3. सवाल-जवाब</button>
-<button onclick="pariksha()">📝 4. परीक्षा दो</button>
-<button onclick="kahani()">📖 5. कहानी सुनो</button>
-<button class="small" onclick="goHome()">⬅️ वापस - दूसरी क्लास चुनो</button>
+<div class="box"><div class="emoji" id="emoji">🥭</div><h2 id="ctitle">Nursery</h2><h3 id="lesson">A से आम</h3><p id="status">अपने आप पढ़ाई चल रही है...</p></div>
+<button class="green" onclick="autoStart()">▶️ फिर से अपने आप पढ़ाओ</button>
+<button onclick="goHome()">🏠 वापस</button>
 </div>
 
 <script>
-var lessons = {
-"Nursery": {emoji:"🥭", title:"A से आम", desc:"देखो बेटा, ये आम है, बड़ा मीठा होता है", padhao:"देखो बेटा, ये आम है। A से आम। आम बहुत मीठा होता है, गाँव में सब खाते हैं।", bulwao:"अब तुम बोलो बेटा, बोलो, A से आम। शाबाश बेटा।", pucho:"बताओ बेटा, A से क्या होता है? आम होता है या बिल्ली?", pariksha:"चलो बेटा, परीक्षा देते हैं। बताओ, A से क्या होता है? सही बोले तो तुम पास हो गए।"},
-"LKG": {emoji:"🐱", title:"B से बिल्ली", desc:"देखो बेटा, ये बिल्ली है", padhao:"देखो बेटा, ये बिल्ली है। B से बिल्ली। बिल्ली म्याऊँ म्याऊँ करती है।", bulwao:"अब तुम बोलो बेटा, B से बिल्ली।", pucho:"बताओ बेटा, B से क्या होता है?", pariksha:"बताओ बेटा, B से बिल्ली होती है या आम?"},
-"UKG": {emoji:"🍎", title:"C से सेब", desc:"C से सेब, लाल-लाल सेब", padhao:"देखो बेटा, C से सेब। सेब लाल होता है, खाने से ताकत आती है।", bulwao:"बोलो बेटा, C से सेब।", pucho:"बताओ बेटा, C से क्या होता है?", pariksha:"बताओ, C से सेब होता है या केला?"},
-"Class 1": {emoji:"🔢", title:"1 से 10 गिनती", desc:"आओ गिनती सीखते हैं", padhao:"आओ बेटा गिनती सीखते हैं। एक, दो, तीन, चार, पाँच।", bulwao:"मेरे साथ बोलो, एक, दो, तीन।", pucho:"बताओ बेटा, दो के बाद क्या आता है?", pariksha:"बताओ, तीन के बाद क्या आता है?"},
-"Class 2": {emoji:"✏️", title:"हिंदी - अ से अनार", desc:"अ से अनार", padhao:"अ से अनार। अनार लाल होता है, उसमें बहुत दाने होते हैं।", bulwao:"बोलो, अ से अनार।", pucho:"बताओ, अ से क्या होता है?", pariksha:"बताओ, अ से अनार होता है या आम?"},
-"Class 3": {emoji:"📖", title:"जोड़ - घटाव", desc:"आज जोड़ सीखते हैं", padhao:"देखो बेटा, दो और दो चार होते हैं। जोड़ ऐसे करते हैं।", bulwao:"बोलो, दो और दो चार।", pucho:"बताओ, दो और तीन कितने हुए?", pariksha:"बताओ, पाँच और पाँच कितने हुए?"},
-"Class 4": {emoji:"🔬", title:"पानी और हवा", desc:"विज्ञान सीखते हैं", padhao:"बेटा, पानी से ही जीवन है। पानी बिना कोई नहीं जी सकता।", bulwao:"बोलो, पानी ही जीवन है।", pucho:"बताओ, पानी क्यों जरूरी है?", pariksha:"बताओ, हम पानी क्यों पीते हैं?"},
-"Class 5": {emoji:"🎓", title:"हमारा गाँव", desc:"अपने गाँव के बारे में", padhao:"बेटा, हमारा गाँव सबसे अच्छा है। यहाँ खेत हैं, कुआँ है, स्कूल है।", bulwao:"बोलो, मेरा गाँव सबसे अच्छा है।", pucho:"बताओ, गाँव में क्या-क्या होता है?", pariksha:"बताओ, गाँव में स्कूल क्यों जरूरी है?"},
-"Class 6": {emoji:"📘", title:"भिन्न - आधा, पौना", desc:"गणित", padhao:"बेटा, एक रोटी के दो टुकड़े करो तो आधा-आधा होता है। यही भिन्न है।", bulwao:"बोलो, आधा मतलब बराबर दो टुकड़ा।", pucho:"बताओ, एक रोटी के दो टुकड़े क्या कहलाते हैं?", pariksha:"बताओ, आधा और आधा मिल के कितना होता है?"},
-"Class 7": {emoji:"📗", title:"प्रकाश और छाया", desc:"विज्ञान", padhao:"बेटा, सूरज की रोशनी से ही दिन होता है, और रोशनी रोकने से छाया बनती है।", bulwao:"बोलो, रोशनी से छाया बनती है।", pucho:"बताओ, छाया कब बनती है?", pariksha:"बताओ, दिन क्यों होता है?"},
-"Class 8": {emoji:"📙", title:"हमारा संविधान", desc:"समाज", padhao:"बेटा, संविधान ही हमारे देश का नियम है। सबको बराबर हक देता है।", bulwao:"बोलो, संविधान देश का नियम है।", pucho:"बताओ, संविधान क्या है?", pariksha:"बताओ, संविधान क्यों जरूरी है?"},
-"Class 9": {emoji:"🧪", title:"न्यूटन का नियम", desc:"विज्ञान", padhao:"बेटा, जो चीज रुकी है वो रुकी रहेगी, जब तक कोई धक्का ना दे। यही न्यूटन का नियम है।", bulwao:"बोलो, रुकी चीज रुकी रहती है।", pucho:"बताओ, गेंद क्यों रुक जाती है?", pariksha:"बताओ, न्यूटन का पहला नियम क्या है?"},
-"Class 10": {emoji:"📐", title:"प्रकाश - लेंस", desc:"भौतिकी", padhao:"बेटा, लेंस से रोशनी मुड़ती है। चश्मे में भी लेंस ही लगता है।", bulwao:"बोलो, लेंस से रोशनी मुड़ती है।", pucho:"बताओ, चश्मे में क्या लगता है?", pariksha:"बताओ, लेंस का क्या काम है?"},
-"Class 11": {emoji:"💻", title:"कंप्यूटर क्या है?", desc:"कंप्यूटर", padhao:"बेटा, कंप्यूटर एक मशीन है, जो हमारे बताने पर काम करती है।", bulwao:"बोलो, कंप्यूटर एक मशीन है।", pucho:"बताओ, कंप्यूटर किस काम आता है?", pariksha:"बताओ, कंप्यूटर के तीन भाग कौन से हैं?"},
-"Class 12": {emoji:"🏆", title:"परीक्षा की तैयारी", desc:"अब मेहनत का समय है", padhao:"बेटा, अब मेहनत का समय है। रोज थोड़ा-थोड़ा पढ़ो, परीक्षा में अच्छे नंबर आएंगे।", bulwao:"बोलो, मैं मेहनत करूँगा।", pucho:"बताओ, परीक्षा में अच्छा करने के लिए क्या करना चाहिए?", pariksha:"बताओ, रोज पढ़ने से क्या फायदा है?"}
-};
-var cur = "Nursery";
-function speak(t){ var m=new SpeechSynthesisUtterance(t); m.lang='hi-IN'; speechSynthesis.cancel(); speechSynthesis.speak(m); }
-function bolo(){ speak("नमस्ते बच्चों, आज हम क्या सीखेंगे? तुम किस क्लास में हो? अपनी क्लास दबाओ।"); }
-function micBolo(){ speak("इस लाल माइक वाले बटन को दबा के बताओ बेटा, तुम किस क्लास में पढ़ना चाहते हो? क्लास बताओ।"); }
-function kahani(){ speak("चलो बेटा, छोटी सी कहानी सुनते हैं। एक था गाँव में छोटा सा लड़का, वो रोज सुबह उठ के पढ़ने जाता था, और सब उसको शाबाश कहते थे।"); }
-function openClass(c){
- cur=c;
- var L=lessons[c];
- document.getElementById('home').style.display='none';
- document.getElementById('classPage').style.display='block';
- document.getElementById('classTitle').innerText=c;
- document.getElementById('emoji').innerText=L.emoji;
- document.getElementById('lesson').innerText=L.title;
- document.getElementById('lessonDesc').innerText=L.desc;
- speak("शाबाश बेटा, तुमने "+c+" चुना। चलो अब मज़े से पढ़ते हैं। आज हम सीखेंगे, "+L.title+"।");
-}
-function padhao(){ speak(lessons[cur].padhao); }
-function bulwao(){ speak(lessons[cur].bulwao); }
-function pucho(){ speak(lessons[cur].pucho); }
-function pariksha(){ speak(lessons[cur].pariksha); }
-function goHome(){ document.getElementById('classPage').style.display='none'; document.getElementById('home').style.display='block'; speak("चलो बेटा, वापस चलते हैं। दूसरी क्लास चुनो।"); }
-</script>
-</body>
-</html>
+let lessons={"Nursery":{e:"🥭",t:"A से आम",full:"नमस्ते बच्चों। मैं तुम्हारी टीचर हूँ। आज हम Nursery में सीखेंगे। A से आम। आम मीठा होता है। अब तुम बोलो, A से आम। शाबाश बेटा, बहुत अच्छा। अब बताओ, A से क्या होता है? सही जवाब है, A से आम। अब चलो B से बिल्ली सीखते हैं। B से बिल्ली। बिल्ली दूध पीती है। अब तुम बोलो, B से बिल्ली। बहुत अच्छा। अब कहानी सुनो। एक था आम का पेड़, उस पर मीठे आम लगते थे। सब बच्चे खुश होकर आम खाते थे। कहानी खत्म। कल फिर मिलेंगे।"},
+"Class 1":{e:"🍎",t:"A से सेब",full:"नमस्ते बच्चों। आज Class 1 में सीखेंगे। A से सेब। सेब लाल होता है। सेब खाने से ताकत आती है। अब तुम बोलो, A से सेब। शाबाश। अब पूछता हूँ, सेब कौन से रंग का होता है? सही है, लाल रंग का। अब कहानी सुनो। एक बच्चा रोज सेब खाता था, वो कभी बीमार नहीं पड़ता था। कहानी खत्म।"},
+"Class 2":{e:"🐶",t:"कुत्ता - वफादार जानवर",full:"नमस्ते बच्चों। आज Class 2 में सीखेंगे। कुत्ता बहुत वफादार जानवर होता है। वो घर की रखवाली करता है। अब तुम बोलो, कुत्ता वफादार होता है। शाबाश। बताओ, कुत्ता क्या करता है? सही है, घर की रखवाली करता है। कहानी सुनो। एक कुत्ता अपने मालिक को बहुत प्यार करता था। कहानी खत्म।"},
+"Class 5":{e:"🌍",t:"हमारी पृथ्वी",full:"नमस्ते बच्चों। आज Class 5 में सीखेंगे। हमारी पृथ्वी गोल है। पृथ्वी पर हम रहते हैं। पृथ्वी सूर्य के चारों तरफ घूमती है। अब तुम बोलो, हमारी पृथ्वी गोल है। शाबाश। बताओ, पृथ्वी किसके चारों तरफ घूमती है? सही है, सूर्य के। कहानी खत्म।"},
+"Class 10":{e:"🔬",t:"लेंस - विज्ञान",full:"नमस्ते बच्चों। आज Class 10 में विज्ञान सीखेंगे। लेंस दो तरह का होता है। उत्तल लेंस और अवतल लेंस। उत्तल लेंस बीच से मोटा होता है। अब तुम बोलो, उत्तल लेंस बीच से मोटा होता है। शाबाश। बताओ, लेंस कितने तरह के होते हैं? सही है, दो तरह के। कहानी खत्म।"}};
+let cur="Nursery";
+let all=["Nursery","Class 1","Class 2","Class 3","Class 4","Class 5","Class 6","Class 7","Class 8","Class 9","Class 10","Class 11","Class 12"];
+let box=document.getElementById("btns");
+all.forEach(c=>{let b=document.createElement("button");b.textContent=c;b.onclick=()=>openClass(c);box.appendChild(b);});
+function speak(t,cb){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="hi-IN";u.rate=0.85;u.onend=cb;speechSynthesis.speak(u);}
+function openClass(c){cur=c;document.getElementById("home").style.display="none";document.getElementById("classPage").style.display="block";let d=lessons[c]||{e:"📚",t:c+" का पाठ",full:"नमस्ते बच्चों। आज "+c+" में हम नया पाठ सीखेंगे। ध्यान से सुनो। खूब मन लगाकर पढ़ो। शाबाश।"};document.getElementById("emoji").textContent=d.e;document.getElementById("ctitle").textContent=c;document.getElementById("lesson").textContent=d.t;document.getElementById("status").textContent="अपने आप पढ़ाई चल रही है...";autoStart();}
+function autoStart(){let d=lessons[cur]||{full:"नमस्ते बच्चों। आज हम नया पाठ सीखेंगे।"};speak(d.full,()=>{document.getElementById("status").textContent="पढ़ाई पूरी हो गई। फिर से सुनने के लिए नीचे दबाओ।";});}
+function goHome(){speechSynthesis.cancel();document.getElementById("home").style.display="block";document.getElementById("classPage").style.display="none";}
+</script></body></html>
