@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IIC</title>
+<title>IIC - गाँव वाला स्कूल</title>
 <style>
 body{font-family:sans-serif;text-align:center;background:#FFF3E0;margin:0;padding:15px}
 img{width:110px;border-radius:20px}
@@ -11,13 +11,16 @@ h1{color:#E65100;font-size:24px}
 button{width:90%;padding:16px;margin:6px;font-size:21px;border:none;border-radius:15px;background:#FF9800;color:white;font-weight:bold}
 button:nth-child(even){background:#4CAF50}
 #speak{background:#2196F3}
-#mic{background:#E53935;font-size:24px}
+#mic{background:#E53935}
 #story{background:#9C27B0}
+#classPage{display:none}
+.big{font-size:80px}
 </style>
 </head>
 <body>
+<div id="home">
 <img src="logo.png">
-<h1>Internet Intelligent Class</h1>
+<h1>Internet Intelligent Class - गाँव वाला स्कूल</h1>
 <button id="speak" onclick="bolo()">🔊 बोल कर सुनो</button>
 <button id="mic" onclick="micBolo()">🎤 माइक दबा के बोलो - किस क्लास में हो?</button>
 <button id="story" onclick="kahani()">📖 कहानी सुनो</button>
@@ -36,24 +39,37 @@ button:nth-child(even){background:#4CAF50}
 <button onclick="openClass('Class 10')">📐 Class 10</button>
 <button onclick="openClass('Class 11')">💻 Class 11</button>
 <button onclick="openClass('Class 12')">🏆 Class 12</button>
+</div>
+
+<div id="classPage">
+<h1 id="classTitle">Nursery</h1>
+<div class="big" id="emoji">🥭</div>
+<h2 id="lesson">A से आम</h2>
+<button onclick="padhao()">📖 पढ़ाओ</button>
+<button onclick="bulwao()">🗣️ मेरे साथ बोलो</button>
+<button onclick="pucho()">❓ सवाल-जवाब</button>
+<button onclick="pariksha()">📝 परीक्षा दो</button>
+<button onclick="kahani()">📖 कहानी सुनो</button>
+<button onclick="goHome()" style="background:#607D8B">⬅️ वापस - क्लास बदलो</button>
+</div>
+
 <script>
-function bolo(){
-let m=new SpeechSynthesisUtterance("नमस्ते बच्चों, आज हम क्या सीखेंगे? तुम किस क्लास में हो? अपनी क्लास दबाओ।");
-m.lang='hi-IN'; speechSynthesis.speak(m);
-}
-function micBolo(){
-let m=new SpeechSynthesisUtterance("इस लाल माइक वाले बटन को दबा के बताओ बेटा, तुम किस क्लास में पढ़ना चाहते हो? क्लास बताओ।");
-m.lang='hi-IN'; speechSynthesis.speak(m);
-}
-function kahani(){
-let m=new SpeechSynthesisUtterance("चलो बेटा, छोटी सी कहानी सुनते हैं। एक था गाँव में छोटा सा लड़का, वो रोज़ पढ़ने जाता था।");
-m.lang='hi-IN'; speechSynthesis.speak(m);
-}
+function speak(t){ let m=new SpeechSynthesisUtterance(t); m.lang='hi-IN'; speechSynthesis.cancel(); speechSynthesis.speak(m); }
+function bolo(){ speak("नमस्ते बच्चों, आज हम क्या सीखेंगे? तुम किस क्लास में हो? अपनी क्लास दबाओ।"); }
+function micBolo(){ speak("इस लाल माइक वाले बटन को दबा के बताओ बेटा, तुम किस क्लास में पढ़ना चाहते हो? क्लास बताओ।"); }
+function kahani(){ speak("चलो बेटा, छोटी सी कहानी सुनते हैं। एक था गाँव में छोटा सा लड़का, वो रोज़ पढ़ने जाता था।"); }
 function openClass(c){
-let m=new SpeechSynthesisUtterance("शाबाश बेटा, तुमने "+c+" चुना। चलो अब मज़े से पढ़ते हैं।");
-m.lang='hi-IN'; speechSynthesis.speak(m);
+ document.getElementById('home').style.display='none';
+ document.getElementById('classPage').style.display='block';
+ document.getElementById('classTitle').innerText=c;
+ if(c=='Nursery'){ document.getElementById('emoji').innerText='🥭'; document.getElementById('lesson').innerText='A से आम'; speak("शाबाश बेटा, तुमने नर्सरी चुना। आओ बेटा, आज हम सीखते हैं। A से आम। बोलो मेरे साथ, A से आम।"); }
+ else { document.getElementById('emoji').innerText='📚'; document.getElementById('lesson').innerText=c+' की पढ़ाई'; speak("शाबाश बेटा, तुमने "+c+" चुना। चलो अब मज़े से पढ़ते हैं। इस क्लास का पाठ जल्दी आ रहा है।"); }
 }
-window.onload=()=>{setTimeout(bolo,800);}
+function padhao(){ speak("देखो बेटा, ये आम है। A से आम। आम बहुत मीठा होता है।"); }
+function bulwao(){ speak("अब तुम बोलो बेटा। बोलो, A से आम। शाबाश।"); }
+function pucho(){ speak("बताओ बेटा, A से क्या होता है? आम होता है या बिल्ली?"); }
+function pariksha(){ speak("चलो बेटा, अब छोटी सी परीक्षा देते हैं। बताओ, A से क्या होता है? सही बोले तो तुम पास हो गए।"); }
+function goHome(){ document.getElementById('classPage').style.display='none'; document.getElementById('home').style.display='block'; speak("चलो बेटा, वापस चलते हैं। दूसरी क्लास चुनो।"); }
 </script>
 </body>
 </html>
