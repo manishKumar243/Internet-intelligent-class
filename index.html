@@ -2,97 +2,58 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Internet Intelligent Class</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#4a00e0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IIC</title>
 <style>
-body{font-family:sans-serif;background:#eef2ff;text-align:center;margin:0;padding:15px}
-h1{color:#4a00e0}
-.box{background:white;padding:15px;border-radius:15px;margin:10px 0}
-.btn{display:block;background:#4a00e0;color:white;padding:13px;margin:8px 0;border-radius:10px;text-decoration:none;font-size:17px;font-weight:bold;border:none;width:100%;cursor:pointer}
-.btn2{background:#ff5722}
-.btn3{background:#008000}
-.btnBack{background:#333}
-.live{background:red;color:white;padding:10px;border-radius:10px;font-weight:bold}
-#stars{font-size:22px;color:#ff9800}
+body{font-family:sans-serif;text-align:center;background:#FFF3E0;margin:0;padding:15px}
+img{width:110px;border-radius:20px}
+h1{color:#E65100;font-size:24px}
+button{width:90%;padding:16px;margin:6px;font-size:21px;border:none;border-radius:15px;background:#FF9800;color:white;font-weight:bold}
+button:nth-child(even){background:#4CAF50}
+#speak{background:#2196F3}
+#mic{background:#E53935;font-size:24px}
+#story{background:#9C27B0}
 </style>
 </head>
 <body>
+<img src="logo.png">
 <h1>Internet Intelligent Class</h1>
-<p>By Manish Sir | <span id="stars">⭐ Tara: 0</span></p>
-
-<div id="home">
-<div class="box"><div class="live">🔴 LIVE CLASS</div><br>
-<a class="btn btn3" href="https://youtube.com" target="_blank">▶️ LIVE JOIN KARO</a>
-</div>
-<div class="box">
-<h2>Apni Class Chuno</h2>
-<div id="classList"></div>
-</div>
-<div class="box">
-<h2>📱 App Install Karo</h2>
-<button class="btn btn2" id="installBtn">⬇️ DOWNLOAD APP - HOME SCREEN PAR LAGAO</button>
-<p id="msg">Chrome me 3 dot > Add to Home Screen se bhi install hoga</p>
-</div>
-</div>
-
-<div id="classPage" style="display:none" class="box">
-<button class="btn btnBack" onclick="goHome()">⬅️ Back</button>
-<h2 id="classTitle"></h2>
-<div id="subjectList"></div>
-</div>
-
-<div id="studyPage" style="display:none" class="box">
-<button class="btn btnBack" onclick="goHome()">⬅️ Back</button>
-<h2 id="studyTitle"></h2>
-<p id="teachText" style="font-size:18px;text-align:left"></p>
-<button class="btn btn3" onclick="showQuestion()">✅ Samajh Gaya, Ab Sawaal Poocho</button>
-<div id="quizArea" style="display:none">
-<h3 id="qText"></h3>
-<div id="options"></div>
-<p id="feedback" style="font-weight:bold;font-size:18px"></p>
-</div>
-</div>
-
+<button id="speak" onclick="bolo()">🔊 बोल कर सुनो</button>
+<button id="mic" onclick="micBolo()">🎤 माइक दबा के बोलो - किस क्लास में हो?</button>
+<button id="story" onclick="kahani()">📖 कहानी सुनो</button>
+<button onclick="openClass('Nursery')">🌈 Nursery</button>
+<button onclick="openClass('LKG')">🎈 LKG</button>
+<button onclick="openClass('UKG')">🧸 UKG</button>
+<button onclick="openClass('Class 1')">📚 Class 1</button>
+<button onclick="openClass('Class 2')">✏️ Class 2</button>
+<button onclick="openClass('Class 3')">📖 Class 3</button>
+<button onclick="openClass('Class 4')">🔬 Class 4</button>
+<button onclick="openClass('Class 5')">🎓 Class 5</button>
+<button onclick="openClass('Class 6')">📘 Class 6</button>
+<button onclick="openClass('Class 7')">📗 Class 7</button>
+<button onclick="openClass('Class 8')">📙 Class 8</button>
+<button onclick="openClass('Class 9')">🧪 Class 9</button>
+<button onclick="openClass('Class 10')">📐 Class 10</button>
+<button onclick="openClass('Class 11')">💻 Class 11</button>
+<button onclick="openClass('Class 12')">🏆 Class 12</button>
 <script>
-let stars = 0;
-let currentClass = "";
-let currentSubject = "";
-
-// Har class ka alag-alag data
-const data = {
-"Nursery": { "Hindi": {teach:"A for Apple, B for Ball. A se Anar. Aam khate ho na? Aam meetha hota hai.", q:"A se kya hota hai?", opts:["Anar","Kela","Gajar"], ans:0},
-"Maths": {teach:"1, 2, 3 ginti sikhte hain. 1 Ball, 2 Ball milke kitne hue? 2 hue.", q:"1 + 1 kitna hota hai?", opts:["1","2","5"], ans:1} },
-"Class 1": { "Hindi": {teach:"Aam bahut meetha fal hai. Aam ko English me Mango kehte hain.", q:"Aam ko English me kya kehte hain?", opts:["Apple","Mango","Banana"], ans:1},
-"Maths": {teach:"5 + 3 = 8 hota hai. Ungli par gino, 5 ungli aur 3 ungli.", q:"5 + 3 kitna hoga?", opts:["7","8","9"], ans:1} },
-"Class 5": { "Hindi": {teach:"Sangya kise kehte hain? Kisi vyakti, vastu, sthan ke naam ko Sangya kehte hain. Jaise - Ram, Delhi, Kitaab.", q:"Delhi kya hai?", opts:["Sangya","Kriya","Sarvanam"], ans:0},
-"Maths": {teach:"Bhinn ka matlab hissa. 1/2 matlab aadha. 1 roti ke 2 hisse karo to 1 hissa 1/2 hoga.", q:"1/2 ka matlab kya hai?", opts:["Pura","Aadha","Dugna"], ans:1} },
-"Class 10": { "Science": {teach:"Prakash ki chaal 3 lakh km/sec hoti hai. Prakash seedhi rekha me chalta hai.", q:"Prakash ki chaal kitni hai?", opts:["100 km","3 Lakh km/sec","500 km"], ans:1},
-"Maths": {teach:"Pythagoras Theorem: (Karn)2 = (Aadhar)2 + (Lamb)2. Samkon tribhuj me lagta hai.", q:"Pythagoras kis tribhuj me lagta hai?", opts:["Samkon","Samabahu","Sabme"], ans:0} }
-};
-// Baaki classes ke liye default - baad me hum aur add kar denge
-["LKG","UKG","Class 2","Class 3","Class 4","Class 6","Class 7","Class 8","Class 9","Class 11","Class 12"].forEach(c=>{
-if(!data[c]) data[c] = {"Hindi":{teach:"Is class ka lesson jald aa raha hai. Pehle basic se shuru karte hain. Hindi hamari Matribhasha hai.",q:"Hindi hamari kya hai?",opts:["Matribhasha","Videshi Bhasha","Khel"],ans:0},"Maths":{teach:"Maths me pehle ginti aur jod-ghata seekhte hain. Roz practice karo.",q:"2 + 2 kitna hota hai?",opts:["3","4","5"],ans:1}};
-});
-
-let classes = ["Nursery","LKG","UKG","Class 1","Class 2","Class 3","Class 4","Class 5","Class 6","Class 7","Class 8","Class 9","Class 10","Class 11","Class 12"];
-let cl = document.getElementById('classList');
-classes.forEach(c=>{ let b=document.createElement('button'); b.className='btn'; b.innerText='📚 '+c; b.onclick=()=>openClass(c); cl.appendChild(b); });
-
-function goHome(){ document.getElementById('home').style.display='block'; document.getElementById('classPage').style.display='none'; document.getElementById('studyPage').style.display='none'; }
-function openClass(c){ currentClass=c; document.getElementById('home').style.display='none'; document.getElementById('classPage').style.display='block'; document.getElementById('classTitle').innerText=c; let s=document.getElementById('subjectList'); s.innerHTML=''; Object.keys(data[c]).forEach(sub=>{ let b=document.createElement('button'); b.className='btn'; b.innerText=sub; b.onclick=()=>openStudy(sub); s.appendChild(b); }); }
-function openStudy(sub){ currentSubject=sub; document.getElementById('classPage').style.display='none'; document.getElementById('studyPage').style.display='block'; document.getElementById('studyTitle').innerText=currentClass+' - '+sub; document.getElementById('teachText').innerText="Manish Sir: Beta, dhyan se suno... "+data[currentClass][sub].teach; document.getElementById('quizArea').style.display='none'; document.getElementById('feedback').innerText=''; }
-function showQuestion(){ document.getElementById('quizArea').style.display='block'; let d=data[currentClass][currentSubject]; document.getElementById('qText').innerText="Sawaal: "+d.q; let o=document.getElementById('options'); o.innerHTML=''; d.opts.forEach((opt,i)=>{ let b=document.createElement('button'); b.className='btn'; b.innerText=opt; b.onclick=()=>checkAns(i); o.appendChild(b); }); }
-function checkAns(i){ let d=data[currentClass][currentSubject]; let f=document.getElementById('feedback'); if(i===d.ans){ stars++; document.getElementById('stars').innerText='⭐ Tara: '+stars; f.style.color='green'; f.innerText="🎉 Wah! Bilkul Sahi! Shabaash Beta! Tumko ⭐ Tara Mila!"; } else { f.style.color='red'; f.innerText="❌ Arey koi baat nahi beta, galat ho gaya. Dobara samjho: "+d.teach+" Fir se try karo!"; } }
-
-// Install Button Logic
-let deferredPrompt;
-window.addEventListener('beforeinstallprompt', (e)=>{ e.preventDefault(); deferredPrompt=e; document.getElementById('msg').innerText="Taiyar hai! Install karne ke liye upar wale button ko dabao"; });
-document.getElementById('installBtn').addEventListener('click', async ()=>{
-if(deferredPrompt){ deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; }
-else{ document.getElementById('msg').innerText="Chrome me upar 3 dot dabao > Add to Home Screen / Install App dabao"; }
-});
+function bolo(){
+let m=new SpeechSynthesisUtterance("नमस्ते बच्चों, आज हम क्या सीखेंगे? तुम किस क्लास में हो? अपनी क्लास दबाओ।");
+m.lang='hi-IN'; speechSynthesis.speak(m);
+}
+function micBolo(){
+let m=new SpeechSynthesisUtterance("इस लाल माइक वाले बटन को दबा के बताओ बेटा, तुम किस क्लास में पढ़ना चाहते हो? क्लास बताओ।");
+m.lang='hi-IN'; speechSynthesis.speak(m);
+}
+function kahani(){
+let m=new SpeechSynthesisUtterance("चलो बेटा, छोटी सी कहानी सुनते हैं। एक था गाँव में छोटा सा लड़का, वो रोज़ पढ़ने जाता था।");
+m.lang='hi-IN'; speechSynthesis.speak(m);
+}
+function openClass(c){
+let m=new SpeechSynthesisUtterance("शाबाश बेटा, तुमने "+c+" चुना। चलो अब मज़े से पढ़ते हैं।");
+m.lang='hi-IN'; speechSynthesis.speak(m);
+}
+window.onload=()=>{setTimeout(bolo,800);}
 </script>
 </body>
 </html>
