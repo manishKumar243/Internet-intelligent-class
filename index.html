@@ -4,85 +4,203 @@
 <meta charset="UTF-8">
 <meta name="viewport"
 content="width=device-width,initial-scale=1">
-<title>Bol Kar Padho</title>
+<title>IIC School App</title>
 <style>
 body{
-background:#FFF3E0;
+background:#E3F2FD;
 text-align:center;
 font-family:sans-serif;
-padding:12px}
-.box{
+margin:0;
+padding:10px}
+.top{
+background:#1565C0;
+color:white;
+padding:12px;
+border-radius:15px}
+.logo{font-size:50px}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:10px}
+.card{
 background:white;
+padding:14px;
 border-radius:15px;
+font-size:17px}
+#showBox{
+background:white;
 padding:15px;
-margin:10px}
-#emoji{font-size:90px}
+border-radius:15px;
+margin-top:10px}
+#emoji{font-size:80px}
+#showTitle{font-size:24px}
+#showText{font-size:19px}
+#showExample{
+background:#E8F5E9;
+padding:10px;
+border-radius:10px}
+#showAdvice{
+background:#FFF9C4;
+padding:10px;
+border-radius:10px;
+margin-top:8px}
 #big{
 width:95%;
-padding:22px;
-font-size:24px;
+padding:18px;
+font-size:22px;
 background:#2E7D32;
 color:white;
 border:none;
 border-radius:20px}
 #mic{
 width:95%;
-padding:18px;
-font-size:21px;
+padding:16px;
+font-size:20px;
 background:#E65100;
 color:white;
 border:none;
 border-radius:20px;
-margin-top:10px}
+margin-top:8px}
 </style>
 </head>
 <body>
-<h1>🎓 बोल कर पढ़ो</h1>
-<div class="box">
-<div id="emoji">👋</div>
-<h2 id="title">नमस्ते बेटा</h2>
-<p id="status">हरे बटन को छुओ और बोलो</p>
+<div class="top">
+<div class="logo">🎓</div>
+<h2>IIC - गाँव वाला स्कूल</h2>
+<p>बोल कर पढ़ो, देख कर सीखो</p>
 </div>
+
+<p id="status">
+नमस्ते बेटा, आज क्या पढ़ेंगे?
+</p>
+
 <button id="big"
-onclick="startBaatein()">
-▶️ छुओ और बात करो
+onclick="startSchool()">
+▶️ स्कूल शुरू करो
 </button>
 <button id="mic"
 onclick="suno()">
-🎤 बोलो, मैं सुन रहा हूँ
+🎤 माइक दबाकर बोलो
 </button>
+
+<!-- MENU - यही मेनू दिखेगा -->
+<div class="grid">
+<div class="card"
+onclick="openMenu('abcd')">
+🍎<b>ABCD</b>
+A for Apple
+</div>
+<div class="card"
+onclick="openMenu('varn')">
+अ<b>वर्णमाला</b>
+अ से अनार
+</div>
+<div class="card"
+onclick="openMenu('ginti')">
+🔢<b>गिनती</b>
+1 से 20
+</div>
+<div class="card"
+onclick="openMenu('pahada')">
+✖️<b>पहाड़ा</b>
+2 का पहाड़ा
+</div>
+<div class="card"
+onclick="openMenu('maths')">
+➕<b>गणित</b>
+जोड़ घटाव गुणा भाग
+</div>
+<div class="card"
+onclick="openMenu('bolna')">
+🗣️<b>अंग्रेजी बोलना</b>
+How are you?
+</div>
+<div class="card"
+onclick="openMenu('vigyan')">
+🔬<b>विज्ञान</b>
+Class 6-8
+</div>
+<div class="card"
+onclick="openMenu('itihas')">
+🏰<b>इतिहास</b>
+गांधी जी
+</div>
+<div class="card"
+onclick="openMenu('career')">
+💼<b>Class 9-12</b>
+करियर, कंप्यूटर
+</div>
+<div class="card"
+onclick="openMenu('kahani')">
+📖<b>कहानी</b>
+सेब का पेड़
+</div>
+</div>
+
+<!-- पढ़ते समय यही दिखेगा -->
+<div id="showBox">
+<div id="emoji">👋</div>
+<h2 id="showTitle">नमस्ते बेटा</h2>
+<p id="showText">
+मेनू से चुनो या बोलकर बताओ
+</p>
+<p><b>उदाहरण:</b></p>
+<p id="showExample">
+A for Apple - एप्पल मतलब सेब
+</p>
+<p><b>एडवाइस:</b></p>
+<p id="showAdvice">
+रोज थोड़ा-थोड़ा पढ़ो, बड़े आदमी बनोगे
+</p>
+</div>
+
+<p>© 2026 IIC School - Manish Kumar</p>
+
 <script>
 let lastQ="";
 
-function bolo(txt,after){
+function bolo(t,after){
 speechSynthesis.cancel();
-let u=new SpeechSynthesisUtterance(txt);
+let u=new SpeechSynthesisUtterance(t);
 u.lang="hi-IN";
 u.rate=0.85;
 u.onend=after;
 speechSynthesis.speak(u);
 }
 
-function dikhao(e,t,s){
+function show(e,t,txt,ex,ad){
 document.getElementById("emoji").textContent=e;
-document.getElementById("title").textContent=t;
-document.getElementById("status").textContent=s;
+document.getElementById("showTitle").textContent=t;
+document.getElementById("showText").textContent=txt;
+document.getElementById("showExample").textContent=ex;
+document.getElementById("showAdvice").textContent=ad;
+document.getElementById("status").textContent=t;
 }
 
-function startBaatein(){
-let t="नमस्ते बेटा। मैं तुम्हारी टीचर हूँ।";
-t+=" बोलो, क्या पढ़ना है?";
-t+=" ए बी सी डी, हिन्दी वर्णमाला,";
-t+=" गिनती, पहाड़ा, जोड़ घटाव,";
-t+=" या अंग्रेजी बोलना? बोलो बेटा।";
+function startSchool(){
+show("👋","नमस्ते बच्चों",
+"आज क्या पढ़ेंगे?",
+"मेनू से चुनो या बोलो - ABCD",
+"डरो मत, धीरे-धीरे सीखेंगे");
+let t="नमस्ते बच्चों।";
+t+=" आज क्या पढ़ेंगे?";
+t+=" माइक वाले बटन को दबाकर बोलो।";
+t+=" या नीचे मेनू से चुनो।";
+t+=" ए बी सी डी, वर्णमाला, गिनती,";
+t+=" गणित, विज्ञान, कहानी।";
+t+=" बोलो बेटा, क्या पढ़ना है?";
 bolo(t,()=>{suno();});
 }
 
 function suno(){
-dikhao("👂","सुन रहा हूँ","बोलो बेटा");
-let R=window.SpeechRecognition
-||window.webkitSpeechRecognition;
-if(!R){bolo("माइक नहीं चल रहा।");return;}
+document.getElementById("status").textContent="सुन रहा हूँ... बोलो";
+let R=window.SpeechRecognition;
+R=R||window.webkitSpeechRecognition;
+if(!R){
+bolo("माइक नहीं चल रहा।");
+return;
+}
 let r=new R();
 r.lang="hi-IN";
 r.onresult=(e)=>{
@@ -90,183 +208,233 @@ let s=e.results[0][0].transcript;
 s=s.toLowerCase();
 jawabDo(s);
 };
-r.onerror=()=>{bolo("फिर से बोलो बेटा।",()=>{suno();});};
+r.onerror=()=>{
+let t="फिर से बोलो बेटा।";
+bolo(t,()=>{suno();});
+};
 r.start();
 }
 
 function jawabDo(s){
-if(s.includes("abcd")||s.includes("ए बी")){
-padhaoABCD();
+if(s.includes("abcd")
+||s.includes("ए बी")){
+openMenu('abcd');
 }
-else if(s.includes("वर्ण")||s.includes("अ आ")){
-padhaoVarn();
+else if(s.includes("वर्ण")
+||s.includes("अ आ")){
+openMenu('varn');
 }
 else if(s.includes("गिनती")){
-padhaoGinti();
+openMenu('ginti');
 }
 else if(s.includes("पहाड़ा")){
-padhaoPahada();
+openMenu('pahada');
 }
-else if(s.includes("जोड़")||s.includes("jod")){
-padhaoJod();
+else if(s.includes("जोड़")){
+openMenu('maths');
 }
-else if(s.includes("घटाव")){
-padhaoGhatav();
+else if(s.includes("विज्ञान")){
+openMenu('vigyan');
 }
-else if(s.includes("गुणा")){
-padhaoGuna();
-}
-else if(s.includes("भाग")){
-padhaoBhag();
-}
-else if(s.includes("बोलना")||s.includes("अंग्रेजी")){
-padhaoBolna();
+else if(s.includes("इतिहास")){
+openMenu('itihas');
 }
 else if(s.includes("कहानी")){
-padhaoKahani();
+openMenu('kahani');
+}
+else if(s.includes("बोलना")
+||s.includes("अंग्रेजी")){
+openMenu('bolna');
 }
 else if(lastQ=="A"){
-if(s.includes("apple")||s.includes("एप्पल")){
-dikhao("🍎","शाबाश","A for Apple");
-bolo("शाबाश बेटा। बिल्कुल सही। A for Apple। एप्पल मतलब सेब। अब बताओ, B for क्या होता है?",()=>{lastQ="B";suno();});
+if(s.includes("apple")
+||s.includes("एप्पल")){
+show("🍎","शाबाश",
+"A for Apple",
+"A for Apple - एप्पल मतलब सेब",
+"रोज एक सेब खाओ");
+let t="शाबाश बेटा।";
+t+=" बिल्कुल सही।";
+t+=" A for Apple।";
+t+=" अब बताओ, B for क्या होता है?";
+bolo(t,()=>{lastQ="B";suno();});
 }else{
-bolo("गलत है बेटा। A for Apple। फिर से बोलो, A for क्या?",()=>{suno();});
+let t="गलत है बेटा।";
+t+=" A for Apple।";
+t+=" फिर से बोलो।";
+bolo(t,()=>{suno();});
 }
 }
 else if(lastQ=="B"){
-if(s.includes("ball")||s.includes("बॉल")){
-dikhao("⚽","शाबाश","B for Ball");
-bolo("वाह। सही बोला। B for Ball। बॉल मतलब गेंद। अब क्या पढ़ना है? बोलो।",()=>{suno();});
+if(s.includes("ball")
+||s.includes("बॉल")){
+show("⚽","शाबाश",
+"B for Ball",
+"B for Ball - बॉल मतलब गेंद",
+"खेलो भी, पढ़ो भी");
+let t="वाह बेटा।";
+t+=" सही बोला।";
+t+=" B for Ball।";
+bolo(t,()=>{suno();});
 }else{
-bolo("गलत है। B for Ball। फिर से बोलो।",()=>{suno();});
-}
-}
-else if(lastQ=="JOD"){
-if(s.includes("5")||s.includes("पाँच")){
-bolo("शाबाश। 2 और 3 मिलकर 5 होते हैं। बिल्कुल सही।",()=>{suno();});
-}else{
-bolo("गलत है बेटा। 2 और 3 मिलकर 5 होते हैं। फिर से बोलो।",()=>{suno();});
+let t="गलत है।";
+t+=" B for Ball।";
+t+=" फिर से बोलो।";
+bolo(t,()=>{suno();});
 }
 }
 else{
-bolo("समझ नहीं पाई। फिर से बोलो। ए बी सी डी, गिनती, जोड़, या बोलना?",()=>{suno();});
+let t="समझ नहीं पाई।";
+t+=" मेनू से चुनो।";
+t+=" क्या पढ़ना है?";
+bolo(t,()=>{suno();});
 }
 }
 
-function padhaoABCD(){
-dikhao("🍎","ABCD","A for Apple");
+function openMenu(k){
+if(k=='abcd'){
+show("🍎","A for Apple",
+"ABCD सीख रहे हैं",
+"A for Apple, B for Ball, C for Cat, D for Dog",
+"रोज ABCD बोलकर याद करो");
 lastQ="A";
 let t="चलो ABCD सीखते हैं।";
 t+=" A for Apple। एप्पल मतलब सेब।";
 t+=" B for Ball। बॉल मतलब गेंद।";
 t+=" C for Cat। कैट मतलब बिल्ली।";
 t+=" D for Dog। डॉग मतलब कुत्ता।";
-t+=" अब तुम बोलो। A for क्या होता है?";
+t+=" अब तुम बोलो।";
+t+=" A for क्या होता है?";
 bolo(t,()=>{suno();});
 }
-
-function padhaoVarn(){
-dikhao("अ","हिन्दी वर्णमाला","अ से अनार");
+if(k=='varn'){
+show("अ","हिन्दी वर्णमाला",
+"वर्णमाला सीख रहे हैं",
+"अ से अनार, आ से आम, इ से इमली",
+"हिन्दी हमारी मातृभाषा है");
 lastQ="";
-let t="चलो हिन्दी वर्णमाला सीखते हैं।";
-t+=" अ से अनार। आ से आम।";
-t+=" इ से इमली। ई से ईख।";
-t+=" उ से उल्लू। ऊ से ऊन।";
-t+=" अब तुम बोलो। अ से क्या होता है?";
+let t="चलो वर्णमाला सीखते हैं।";
+t+=" अ से अनार।";
+t+=" आ से आम।";
+t+=" इ से इमली।";
+t+=" अब तुम बोलो।";
+t+=" अ से क्या होता है?";
 bolo(t,()=>{suno();});
 }
-
-function padhaoGinti(){
-dikhao("🔢","गिनती","1 से 20");
+if(k=='ginti'){
+show("🔢","गिनती",
+"गिनती सीख रहे हैं",
+"1 एक, 2 दो, 3 तीन, 4 चार, 5 पाँच",
+"गिनती से ही गणित शुरू होता है");
 lastQ="";
 let t="चलो गिनती सीखते हैं।";
 t+=" एक, दो, तीन, चार, पाँच।";
-t+=" छह, सात, आठ, नौ, दस।";
 t+=" जैसे - एक आम, दो आम।";
-t+=" अब तुम बोलो। एक के बाद क्या आता है?";
+t+=" अब तुम बोलो।";
+t+=" एक के बाद क्या आता है?";
 bolo(t,()=>{suno();});
 }
-
-function padhaoPahada(){
-dikhao("✖️","पहाड़ा","2 का पहाड़ा");
+if(k=='pahada'){
+show("✖️","पहाड़ा",
+"2 का पहाड़ा सीख रहे हैं",
+"2x1=2, 2x2=4, 2x3=6, 2x4=8",
+"पहाड़ा याद होगा तो गणित आसान होगा");
 lastQ="";
 let t="चलो 2 का पहाड़ा सीखते हैं।";
-t+=" दो एकम दो। दो दूनी चार।";
-t+=" दो तिया छह। दो चौके आठ।";
-t+=" जैसे - 2 गुब्बारे और 2 गुब्बारे, कुल 4।";
-t+=" अब तुम बोलो। दो दूनी कितना?";
+t+=" दो एकम दो।";
+t+=" दो दूनी चार।";
+t+=" दो तिया छह।";
+t+=" अब तुम बोलो।";
+t+=" दो दूनी कितना?";
 bolo(t,()=>{suno();});
 }
-
-function padhaoJod(){
-dikhao("➕","जोड़","2 + 3 = 5");
-lastQ="JOD";
+if(k=='maths'){
+show("➕","गणित - जोड़",
+"जोड़ सीख रहे हैं",
+"2 + 3 = 5, जैसे 2 टॉफी + 3 टॉफी = 5 टॉफी",
+"जोड़ मतलब मिलाना");
+lastQ="";
 let t="चलो जोड़ सीखते हैं।";
 t+=" जोड़ मतलब मिलाना।";
 t+=" जैसे - तुम्हारे पास 2 टॉफी हैं,";
 t+=" मैंने 3 और दीं, तो कुल 5 हो गईं।";
-t+=" 2 जमा 3 बराबर 5।";
-t+=" अब तुम बताओ। 2 और 3 मिलकर कितने?";
+t+=" अब तुम बताओ।";
+t+=" 2 और 3 मिलकर कितने?";
 bolo(t,()=>{suno();});
 }
-
-function padhaoGhatav(){
-dikhao("➖","घटाव","5 - 2 = 3");
-lastQ="";
-let t="चलो घटाव सीखते हैं।";
-t+=" घटाव मतलब कम करना।";
-t+=" जैसे - तुम्हारे पास 5 टॉफी थीं,";
-t+=" तुमने 2 खा लीं, तो बचीं 3।";
-t+=" 5 में से 2 गए, बचे 3।";
-t+=" अब तुम बोलो। 5 में से 2 गए तो कितने बचे?";
-bolo(t,()=>{suno();});
-}
-
-function padhaoGuna(){
-dikhao("✖️","गुणा","2 x 3 = 6");
-lastQ="";
-let t="चलो गुणा सीखते हैं।";
-t+=" गुणा मतलब बार-बार जोड़ना।";
-t+=" जैसे - 2 थैली में 3-3 आम हैं,";
-t+=" तो कुल 6 आम हुए।";
-t+=" 2 गुणा 3 बराबर 6।";
-t+=" अब तुम बोलो। 2 गुणा 3 कितना?";
-bolo(t,()=>{suno();});
-}
-
-function padhaoBhag(){
-dikhao("➗","भाग","6 / 2 = 3");
-lastQ="";
-let t="चलो भाग सीखते हैं।";
-t+=" भाग मतलब बाँटना।";
-t+=" जैसे - 6 टॉफी हैं, 2 दोस्तों में बाँटो,";
-t+=" तो हर एक को 3-3 मिलेंगी।";
-t+=" 6 भाग 2 बराबर 3।";
-t+=" अब तुम बोलो। 6 को 2 में बाँटो तो कितना?";
-bolo(t,()=>{suno();});
-}
-
-function padhaoBolna(){
-dikhao("🗣️","अंग्रेजी बोलना","How are you?");
+if(k=='bolna'){
+show("🗣️","अंग्रेजी बोलना",
+"बोलना सीख रहे हैं",
+"How are you? - I am fine, thank you",
+"डरो मत, बोलने से ही अंग्रेजी आएगी");
 lastQ="";
 let t="चलो अंग्रेजी बोलना सीखते हैं।";
 t+=" जब कोई पूछे - How are you?";
 t+=" तो बोलो - I am fine, thank you।";
-t+=" जैसे - मेरा नाम राम है, तो बोलो -";
-t+=" My name is Ram।";
-t+=" अब तुम बोलो। My name is क्या है?";
+t+=" जैसे - My name is Ram।";
+t+=" अब तुम बोलो।";
+t+=" My name is क्या है?";
 bolo(t,()=>{suno();});
 }
-
-function padhaoKahani(){
-dikhao("📖","कहानी","सेब का पेड़");
+if(k=='vigyan'){
+show("🔬","विज्ञान",
+"विज्ञान सीख रहे हैं",
+"पृथ्वी गोल है, पृथ्वी सूर्य के चारों तरफ घूमती है",
+"सवाल पूछना ही विज्ञान है");
+lastQ="";
+let t="चलो विज्ञान सीखते हैं।";
+t+=" हमारी पृथ्वी गोल है।";
+t+=" पृथ्वी सूर्य के चारों तरफ घूमती है।";
+t+=" पानी से ही जीवन है।";
+t+=" अब तुम बोलो।";
+t+=" पृथ्वी कैसी है?";
+bolo(t,()=>{suno();});
+}
+if(k=='itihas'){
+show("🏰","इतिहास",
+"इतिहास सीख रहे हैं",
+"महात्मा गांधी ने देश को आजाद कराया",
+"इतिहास से सीखकर आगे बढ़ते हैं");
+lastQ="";
+let t="चलो इतिहास सीखते हैं।";
+t+=" महात्मा गांधी ने देश को आजाद कराया।";
+t+=" सत्य और अहिंसा से जीते।";
+t+=" अब तुम बोलो।";
+t+=" गांधी जी कौन थे?";
+bolo(t,()=>{suno();});
+}
+if(k=='career'){
+show("💼","Class 9-12 करियर",
+"करियर सीख रहे हैं",
+"कंप्यूटर, अंग्रेजी, इंटरव्यू, नौकरी स्किल",
+"मेहनत ही नौकरी दिलाएगी");
+lastQ="";
+let t="चलो करियर सीखते हैं।";
+t+=" कंप्यूटर चलाना सीखो।";
+t+=" अंग्रेजी बोलना सीखो।";
+t+=" इंटरव्यू देना सीखो।";
+t+=" अब तुम बोलो।";
+t+=" क्या बनना है?";
+bolo(t,()=>{suno();});
+}
+if(k=='kahani'){
+show("📖","कहानी",
+"कहानी सुन रहे हैं",
+"एक था सेब का पेड़, उस पर लाल सेब लगते थे",
+"कहानी से अच्छी सीख मिलती है");
 lastQ="";
 let t="एक था सेब का पेड़।";
 t+=" उस पर लाल-लाल सेब लगते थे।";
 t+=" सब बच्चे खुश होकर सेब खाते थे।";
-t+=" कहानी खत्म। अब क्या पढ़ना है? बोलो।";
+t+=" कहानी खत्म।";
+t+=" अब क्या पढ़ना है? बोलो।";
 bolo(t,()=>{suno();});
 }
+}
+window.onload=()=>{
+setTimeout(()=>{
+startSchool();
+},1000);
+};
 </script>
 </body>
-</html>
