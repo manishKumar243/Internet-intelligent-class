@@ -9,341 +9,363 @@ body{background:#E3F2FD;text-align:center;font-family:sans-serif;margin:0;paddin
 .top{background:#1565C0;color:white;padding:12px;border-radius:15px}
 .logo{font-size:50px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.card{background:white;padding:14px;border-radius:15px;font-size:17px}
+.card{background:white;padding:14px;border-radius:15px;font-size:17px;border:2px solid #90CAF9}
 #showBox{background:white;padding:15px;border-radius:15px;margin-top:10px}
 #emoji{font-size:80px}
 #showTitle{font-size:24px}
 #showText{font-size:19px}
 #showExample{background:#E8F5E9;padding:10px;border-radius:10px}
 #showAdvice{background:#FFF9C4;padding:10px;border-radius:10px;margin-top:8px}
-#big{width:95%;padding:18px;font-size:22px;background:#2E7D32;color:white;border:none;border-radius:20px}
-#mic{width:95%;padding:16px;font-size:20px;background:#E65100;color:white;border:none;border-radius:20px;margin-top:8px}
-#nextBtn{width:95%;padding:16px;font-size:20px;background:#1565C0;color:white;border:none;border-radius:20px;margin-top:8px}
-#prevBtn{width:95%;padding:12px;font-size:18px;background:#616161;color:white;border:none;border-radius:20px;margin-top:8px}
+button{width:95%;padding:16px;font-size:20px;color:white;border:none;border-radius:20px;margin-top:8px}
+#btnStart{background:#2E7D32}
+#btnMic{background:#E65100}
+#btnNext{background:#1565C0}
+#btnTest{background:#6A1B9A}
 </style>
 </head>
 <body>
-<div class="top">
-<div class="logo">🎓</div>
-<h2>IIC - गाँव वाला स्कूल</h2>
-<p>बोल कर पढ़ो, देख कर सीखो</p>
-</div>
-<p id="status">नमस्ते बेटा</p>
-<button id="big" onclick="startSchool()">▶️ स्कूल शुरू करो</button>
-<button id="mic" onclick="suno()">🎤 माइक दबाकर बोलो</button>
-<button id="nextBtn" onclick="agleStep()">⏭️ आगे बढ़ो</button>
-<button id="prevBtn" onclick="pichheStep()">⏮️ पीछे जाओ</button>
+<div class="top"><div class="logo">🎓</div><h2>IIC - गाँव वाला स्कूल</h2><p>बोल कर पढ़ो, देख कर सीखो</p></div>
+<p id="status">नमस्ते बेटा - पहले TEST दबाओ</p>
+<button id="btnTest">✅ TEST - क्या बटन काम करता है?</button>
+<button id="btnStart">▶️ स्कूल शुरू करो</button>
+<button id="btnMic">🎤 माइक दबाकर बोलो</button>
+<button id="btnNext">⏭️ आगे बढ़ो</button>
+
 <div class="grid">
-<div class="card" onclick="openMenu('abcd')">🍎<b>ABCD A-Z</b><br>Apple Ball Cat</div>
-<div class="card" onclick="openMenu('varn')">अ<b>हिन्दी वर्णमाला</b><br>अ से ज्ञ तक</div>
-<div class="card" onclick="openMenu('ginti')">🔢<b>गिनती 1-100</b><br>एक से सौ</div>
-<div class="card" onclick="openMenu('pahada')">✖️<b>पहाड़ा 1-20</b><br>2 से 20 तक</div>
-<div class="card" onclick="openMenu('jod')">➕<b>जोड़</b><br>20 सवाल</div>
-<div class="card" onclick="openMenu('ghatav')">➖<b>घटाव</b><br>20 सवाल</div>
-<div class="card" onclick="openMenu('guna')">✖️<b>गुणा</b><br>20 सवाल</div>
-<div class="card" onclick="openMenu('bhag')">➗<b>भाग</b><br>20 सवाल</div>
-<div class="card" onclick="openMenu('bolna')">🗣️<b>अंग्रेजी बोलना</b><br>30 वाक्य</div>
-<div class="card" onclick="openMenu('english')">📖<b>English Words</b><br>100 शब्द</div>
-<div class="card" onclick="openMenu('vigyan')">🔬<b>विज्ञान</b><br>Class 6-8</div>
-<div class="card" onclick="openMenu('itihas')">🏰<b>इतिहास</b><br>भारत का इतिहास</div>
-<div class="card" onclick="openMenu('bhugol')">🌍<b>भूगोल</b><br>पृथ्वी, नदी</div>
-<div class="card" onclick="openMenu('computer')">💻<b>कंप्यूटर</b><br>Computer सीखो</div>
-<div class="card" onclick="openMenu('career')">💼<b>Class 9-12 करियर</b><br>नौकरी स्किल</div>
-<div class="card" onclick="openMenu('kahani')">📖<b>कहानी</b><br>10 कहानियाँ</div>
-<div class="card" onclick="openMenu('sanskar')">🙏<b>संस्कार</b><br>अच्छी आदतें</div>
-<div class="card" onclick="openMenu('khel')">⚽<b>सामान्य ज्ञान</b><br>GK सवाल</div>
+<div class="card" id="c_abcd">🍎<br><b>ABCD A-Z</b><br>A for Apple</div>
+<div class="card" id="c_varn">अ<br><b>वर्णमाला</b><br>अ से ज्ञ तक</div>
+<div class="card" id="c_ginti">🔢<br><b>गिनती 1-100</b><br>एक से सौ</div>
+<div class="card" id="c_pahada">✖️<br><b>पहाड़ा 1-20</b><br>2 से 20 तक</div>
+<div class="card" id="c_jod">➕<br><b>जोड़</b><br>जोड़ सीखो</div>
+<div class="card" id="c_ghatav">➖<br><b>घटाव</b><br>घटाव सीखो</div>
+<div class="card" id="c_guna">✖️<br><b>गुणा</b><br>गुणा सीखो</div>
+<div class="card" id="c_bhag">➗<br><b>भाग</b><br>भाग सीखो</div>
+<div class="card" id="c_bolna">🗣️<br><b>अंग्रेजी बोलना</b><br>How are you?</div>
+<div class="card" id="c_vigyan">🔬<br><b>विज्ञान</b><br>Class 6-8</div>
+<div class="card" id="c_itihas">🏰<br><b>इतिहास</b><br>गांधी जी</div>
+<div class="card" id="c_bhugol">🌍<br><b>भूगोल</b><br>पृथ्वी नदी</div>
+<div class="card" id="c_computer">💻<br><b>कंप्यूटर</b><br>Computer</div>
+<div class="card" id="c_career">💼<br><b>करियर</b><br>नौकरी स्किल</div>
+<div class="card" id="c_kahani">📖<br><b>कहानी</b><br>10 कहानियाँ</div>
+<div class="card" id="c_sanskar">🙏<br><b>संस्कार</b><br>अच्छी आदतें</div>
 </div>
+
 <div id="showBox">
 <div id="emoji">👋</div>
 <h2 id="showTitle">नमस्ते बेटा</h2>
 <p id="showText">मेनू से चुनो या बोलकर बताओ</p>
-<p><b>उदाहरण:</b></p>
-<p id="showExample">A for Apple - एप्पल मतलब सेब</p>
-<p><b>एडवाइस:</b></p>
-<p id="showAdvice">रोज थोड़ा-थोड़ा पढ़ो</p>
-<p><b>स्टेप:</b></p>
-<p id="showStep">स्टेप 1</p>
+<p><b>उदाहरण:</b></p><p id="showExample">A for Apple - एप्पल मतलब सेब</p>
+<p><b>एडवाइस:</b></p><p id="showAdvice">रोज थोड़ा-थोड़ा पढ़ो</p>
+<p><b>स्टेप:</b></p><p id="showStep">स्टेप 1</p>
 </div>
-<p>© 2026 IIC School - Manish Kumar - गाँव के बच्चों के लिए</p>
+<p>© 2026 IIC School - Manish Kumar</p>
+
 <script>
-let curTopic="abcd";
-let curStep=0;
-let lastQ="";
-function bolo(t,after){
-speechSynthesis.cancel();
-let u=new SpeechSynthesisUtterance(t);
-u.lang="hi-IN";
-u.rate=0.85;
-u.onend=after;
+var curTopic = "abcd";
+var curStep = 0;
+
+function bolo(t){
+try{ speechSynthesis.cancel(); }catch(e){}
+try{
+var u = new SpeechSynthesisUtterance(t);
+u.lang = "hi-IN";
+u.rate = 0.85;
 speechSynthesis.speak(u);
+}catch(e){}
 }
+
 function show(e,t,txt,ex,ad,step){
-document.getElementById("emoji").textContent=e;
-document.getElementById("showTitle").textContent=t;
-document.getElementById("showText").textContent=txt;
-document.getElementById("showExample").textContent=ex;
-document.getElementById("showAdvice").textContent=ad;
-document.getElementById("showStep").textContent=step;
-document.getElementById("status").textContent=t;
+document.getElementById("emoji").textContent = e;
+document.getElementById("showTitle").textContent = t;
+document.getElementById("showText").textContent = txt;
+document.getElementById("showExample").textContent = ex;
+document.getElementById("showAdvice").textContent = ad;
+document.getElementById("showStep").textContent = step;
+document.getElementById("status").textContent = t;
 }
+
 function startSchool(){
-let t="नमस्ते बच्चों। आज क्या पढ़ेंगे?";
-t+=" माइक दबाकर बोलो या मेनू से चुनो।";
-t+=" आगे बढ़ो बटन से आगे जाओ।";
-bolo(t,()=>{suno();});
+show("👋","नमस्ते बच्चों","आज क्या पढ़ेंगे?","मेनू से चुनो या बोलो - ABCD","डरो मत, धीरे-धीरे सीखेंगे","स्टेप 1");
+bolo("नमस्ते बच्चों। आज क्या पढ़ेंगे? मेनू से चुनो या माइक दबाकर बोलो।");
 }
+
 function suno(){
-document.getElementById("status").textContent="सुन रहा हूँ... बोलो";
-let R=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!R){bolo("माइक नहीं चल रहा।");return;}
-let r=new R();
-r.lang="hi-IN";
-r.onresult=(e)=>{
-let s=e.results[0][0].transcript.toLowerCase();
+document.getElementById("status").textContent = "सुन रहा हूँ... बोलो";
+var R = window.SpeechRecognition || window.webkitSpeechRecognition;
+if(!R){
+bolo("माइक नहीं चल रहा। आगे बढ़ो बटन दबाओ।");
+return;
+}
+var r = new R();
+r.lang = "hi-IN";
+r.onresult = function(e){
+var s = e.results[0][0].transcript.toLowerCase();
 jawabDo(s);
 };
-r.onerror=()=>{bolo("फिर से बोलो बेटा।",()=>{suno();});};
-r.start();
+r.onerror = function(){ bolo("सुन नहीं पाया। आगे बढ़ो दबाओ।"); };
+try{ r.start(); }catch(e){}
 }
-function agleStep(){curStep++;dikhaoStep();}
-function pichheStep(){if(curStep>0){curStep--;}dikhaoStep();}
-// DATA
-let ABCD=[
-["🍎","A for Apple","एप्पल मतलब सेब","रोज एक सेब खाओ","apple","एप्पल"],
-["⚽","B for Ball","बॉल मतलब गेंद","खेलो भी पढ़ो भी","ball","बॉल"],
-["🐱","C for Cat","कैट मतलब बिल्ली","जानवरों से प्यार करो","cat","कैट"],
-["🐶","D for Dog","डॉग मतलब कुत्ता","कुत्ता वफादार होता है","dog","डॉग"],
-["🐘","E for Elephant","एलीफेंट मतलब हाथी","हाथी सबसे बड़ा जानवर","elephant","एलीफेंट"],
-["🐟","F for Fish","फिश मतलब मछली","मछली पानी में रहती है","fish","फिश"],
-["🍇","G for Grapes","ग्रेप्स मतलब अंगूर","अंगूर मीठे होते हैं","grapes","ग्रेप्स"],
-["🏠","H for House","हाउस मतलब घर","घर सबसे प्यारा","house","हाउस"],
-["🍦","I for Icecream","आइसक्रीम मतलब कुल्फी","ज्यादा मीठा मत खाओ","icecream","आइसक्रीम"],
-["🧃","J for Juice","जूस मतलब रस","रोज जूस पियो","juice","जूस"],
-["🪁","K for Kite","काइट मतलब पतंग","पतंग उड़ाना अच्छा है","kite","काइट"],
-["🦁","L for Lion","लायन मतलब शेर","शेर जंगल का राजा","lion","लायन"],
-["🥭","M for Mango","मैंगो मतलब आम","आम फलों का राजा","mango","मैंगो"],
-["👃","N for Nose","नोज मतलब नाक","नाक से सूंघते हैं","nose","नोज"],
-["🍊","O for Orange","ऑरेंज मतलब संतरा","संतरा विटामिन देता है","orange","ऑरेंज"],
-["✏️","P for Pencil","पेंसिल मतलब कलम","पेंसिल से लिखो","pencil","पेंसिल"],
-["👸","Q for Queen","क्वीन मतलब रानी","रानी अच्छी होती है","queen","क्वीन"],
-["🐰","R for Rabbit","रैबिट मतलब खरगोश","खरगोश तेज भागता है","rabbit","रैबिट"],
-["☀️","S for Sun","सन मतलब सूरज","सूरज से रोशनी मिलती है","sun","सन"],
-["🐯","T for Tiger","टाइगर मतलब बाघ","बाघ तेज होता है","tiger","टाइगर"],
-["☂️","U for Umbrella","अम्ब्रेला मतलब छाता","बारिश में छाता लो","umbrella","अम्ब्रेला"],
-["🎻","V for Violin","वायलिन मतलब बाजा","संगीत अच्छा है","violin","वायलिन"],
-["🐋","W for Whale","व्हेल मतलब मछली","व्हेल सबसे बड़ी","whale","व्हेल"],
-["🎄","X for Xmas","क्रिसमस मतलब त्योहार","सब त्योहार मनाओ","xmas","क्रिसमस"],
-["🧒","Y for YoYo","यायो मतलब खिलौना","खिलौने से खेलो","yoyo","यायो"],
-["🦓","Z for Zebra","ज़ेबरा मतलब घोड़ा","ज़ेबरा धारीदार होता है","zebra","ज़ेबरा"]
-];
-let VARN=[
-["अ","अ से अनार"],["आ","आ से आम"],["इ","इ से इमली"],["ई","ई से ईख"],["उ","उ से उल्लू"],["ऊ","ऊ से ऊन"],["ऋ","ऋ से ऋषि"],["ए","ए से एक"],["ऐ","ऐ से ऐनक"],["ओ","ओ से ओखली"],["औ","औ से औरत"],["अं","अं से अंगूर"],["अः","अः से अः"],["क","क से कबूतर"],["ख","ख से खरगोश"],["ग","ग से गाय"],["घ","घ से घर"],["ङ","ङ से ङ"],["च","च से चम्मच"],["छ","छ से छाता"],["ज","ज से जग"],["झ","झ से झंडा"],["ञ","ञ से ञ"],["ट","ट से टमाटर"],["ठ","ठ से ठठेरा"],["ड","ड से डमरू"],["ढ","ढ से ढक्कन"],["ण","ण से ण"],["त","त से तरबूज"],["थ","थ से थाली"],["द","द से दाल"],["ध","ध से धनुष"],["न","न से नल"],["प","प से पतंग"],["फ","फ से फल"],["ब","ब से बकरी"],["भ","भ से भालू"],["म","म से मछली"],["य","य से यज्ञ"],["र","र से रथ"],["ल","ल से लट्टू"],["व","व से वन"],["श","श से शेर"],["ष","ष से षटकोण"],["स","स से सेब"],["ह","ह से हाथी"],["क्ष","क्ष से क्षत्रिय"],["त्र","त्र से त्रिशूल"],["ज्ञ","ज्ञ से ज्ञानी"]
-];
-let GINTI_H=["एक","दो","तीन","चार","पाँच","छह","सात","आठ","नौ","दस","ग्यारह","बारह","तेरह","चौदह","पंद्रह","सोलह","सत्रह","अठारह","उन्नीस","बीस","इक्कीस","बाईस","तेईस","चौबीस","पच्चीस","छब्बीस","सत्ताईस","अट्ठाईस","उनतीस","तीस","इकतीस","बत्तीस","तैंतीस","चौंतीस","पैंतीस","छत्तीस","सैंतीस","अड़तीस","उनतालीस","चालीस","इकतालीस","बयालीस","तैंतालीस","चवालीस","पैंतालीस","छियालीस","सैंतालीस","अड़तालीस","उनचास","पचास","इक्यावन","बावन","तिरपन","चौवन","पचपन","छप्पन","सत्तावन","अट्ठावन","उनसठ","साठ","इकसठ","बासठ","तिरसठ","चौंसठ","पैंसठ","छियासठ","सड़सठ","अड़सठ","उनहत्तर","सत्तर","इकहत्तर","बहत्तर","तिहत्तर","चौहत्तर","पचहत्तर","छिहत्तर","सतहत्तर","अठहत्तर","उनासी","अस्सी","इक्यासी","बयासी","तिरासी","चौरासी","पचासी","छियासी","सत्तासी","अट्ठासी","नवासी","नब्बे","इक्यानवे","बानवे","तिरानवे","चौरानवे","पचानवे","छियानवे","सत्तानवे","अट्ठानवे","निन्यानवे","एक सौ"];
-let BOLNA=[
-["How are you?","I am fine, thank you","जब कोई पूछे कैसा हो"],
-["What is your name?","My name is Ram","नाम बताना हो तो"],
-["Where do you live?","I live in my village","गाँव बताना हो तो"],
-["How old are you?","I am 10 years old","उम्र बतानी हो तो"],
-["What is your father's name?","My father's name is Ramesh","पापा का नाम बताना हो"],
-["Good Morning","Good Morning Sir","सुबह किसी से मिलो तो"],
-["Thank you","Welcome","धन्यवाद बोलना हो तो"],
-["Please help me","Sure, I will help you","मदद चाहिए तो"],
-["I want water","Here is water","पानी चाहिए तो"],
-["I am hungry","Let's eat food","भूख लगी हो तो"],
-["I am going to school","All the best","स्कूल जा रहे हो तो"],
-["What is this?","This is a book","ये क्या है पूछना हो तो"],
-["I like mango","Mango is sweet","आम पसंद है तो"],
-["Come here","Yes, I am coming","पास बुलाना हो तो"],
-["Go there","Okay, I am going","वहाँ जाना हो तो"],
-["Open the door","Door is open","दरवाजा खोलना हो तो"],
-["Close the window","Window is closed","खिड़की बंद करनी हो तो"],
-["I am happy","I am very happy","खुश हो तो"],
-["I am sad","Don't be sad","दुखी हो तो"],
-["Please sit down","Thank you","बैठने को बोलना हो तो"],
-["Stand up","Yes Sir","खड़े होने को बोलना हो तो"],
-["Read this","I am reading","पढ़ने को बोलना हो तो"],
-["Write your name","I am writing","लिखने को बोलना हो तो"],
-["Listen to me","I am listening","सुनने को बोलना हो तो"],
-["Speak slowly","Okay, I will speak slowly","धीरे बोलना हो तो"],
-["I don't understand","I will explain again","समझ न आए तो"],
-["What is your class?","I am in Class 5","क्लास पूछे तो"],
-["I want to learn English","You will learn","अंग्रेजी सीखनी हो तो"],
-["Good Night","Good Night, sweet dreams","रात को सोते समय"],
-["See you tomorrow","See you tomorrow","कल मिलेंगे बोलना हो तो"]
-];
-let ENGLISH=[
-["Apple","सेब"],["Ball","गेंद"],["Cat","बिल्ली"],["Dog","कुत्ता"],["Elephant","हाथी"],["Fish","मछली"],["Grapes","अंगूर"],["House","घर"],["Ice","बर्फ"],["Juice","रस"],["Kite","पतंग"],["Lion","शेर"],["Mango","आम"],["Nose","नाक"],["Orange","संतरा"],["Pencil","पेंसिल"],["Queen","रानी"],["Rabbit","खरगोश"],["Sun","सूरज"],["Tiger","बाघ"],["Water","पानी"],["Book","किताब"],["School","स्कूल"],["Teacher","शिक्षक"],["Student","विद्यार्थी"],["Mother","माँ"],["Father","पिता"],["Brother","भाई"],["Sister","बहन"],["Friend","दोस्त"],["Village","गाँव"],["City","शहर"],["Road","सड़क"],["Tree","पेड़"],["Flower","फूल"],["Bird","पक्षी"],["Cow","गाय"],["Horse","घोड़ा"],["Milk","दूध"],["Rice","चावल"],["Bread","रोटी"],["Day","दिन"],["Night","रात"],["Morning","सुबह"],["Evening","शाम"],["Happy","खुश"],["Sad","दुखी"],["Big","बड़ा"],["Small","छोटा"],["Hot","गरम"],["Cold","ठंडा"]
-];
-let VIGYAN=[
-["पृथ्वी गोल है","पृथ्वी सूर्य के चारों तरफ घूमती है","सवाल पूछना ही विज्ञान है"],
-["पानी से जीवन है","बिना पानी कोई नहीं जी सकता","पानी बचाओ"],
-["पेड़ से ऑक्सीजन मिलती है","पेड़ लगाओ, जीवन बचाओ","पेड़ हमारे दोस्त हैं"],
-["सूरज से रोशनी मिलती है","सूरज पूर्व से निकलता है","सुबह जल्दी उठो"],
-["चाँद रात में चमकता है","चाँद पृथ्वी का उपग्रह है","रात में तारे देखो"],
-["हमारा शरीर 5 इंद्रियों से काम करता है","आँख, कान, नाक, जीभ, त्वचा","शरीर की देखभाल करो"],
-["लोहा चुम्बक से चिपकता है","चुम्बक में आकर्षण शक्ति होती है","प्रयोग करके सीखो"],
-["पानी 100 डिग्री पर उबलता है","भाप बनकर उड़ जाता है","गरम चीज से दूर रहो"],
-["पौधे अपना भोजन खुद बनाते हैं","इसे प्रकाश संश्लेषण कहते हैं","पौधों को पानी दो"],
-["हवा हमें दिखाई नहीं देती","पर हवा हर जगह है","गहरी सांस लो"]
-];
-let ITIHAS=[
-["महात्मा गांधी","गांधी जी ने देश को आजाद कराया","सत्य और अहिंसा से जीते"],
-["भारत 15 अगस्त 1947 को आजाद हुआ","लंबी लड़ाई के बाद आजादी मिली","आजादी की कीमत समझो"],
-["भगत सिंह","भगत सिंह ने देश के लिए जान दी","देश के लिए जीना सीखो"],
-["रानी लक्ष्मीबाई","झाँसी की रानी बहुत बहादुर थीं","बहादुरी से जियो"],
-["डॉ. भीमराव अंबेडकर","संविधान बनाया","पढ़ाई से ही आगे बढ़ोगे"],
-["चंद्रगुप्त मौर्य","पहला बड़ा राजा","इतिहास से सीखो"],
-["अकबर महान","सब धर्मों का सम्मान करते थे","सबका सम्मान करो"],
-["स्वामी विवेकानंद","उठो, जागो, लक्ष्य तक रुको मत","मेहनत ही सफलता है"],
-["सुभाष चंद्र बोस","तुम मुझे खून दो, मैं तुम्हें आजादी दूंगा","हिम्मत रखो"],
-["सरदार पटेल","लौह पुरुष, भारत को जोड़ा","एकता में शक्ति है"]
-];
-let BHUGOL=[
-["पृथ्वी पर 7 महाद्वीप हैं","एशिया सबसे बड़ा है","दुनिया को जानो"],
-["भारत एशिया में है","भारत की राजधानी दिल्ली है","अपने देश को जानो"],
-["गंगा सबसे पवित्र नदी है","गंगा हिमालय से निकलती है","नदी को साफ रखो"],
-["हिमालय सबसे ऊँचा पहाड़ है","माउंट एवरेस्ट सबसे ऊँचा","पहाड़ों से प्यार करो"],
-["थार रेगिस्तान राजस्थान में है","वहाँ रेत ही रेत है","रेगिस्तान भी सुंदर है"],
-["मानसून से बारिश होती है","किसान बारिश से खेती करते हैं","बारिश का पानी बचाओ"],
-["समुद्र में नमकीन पानी होता है","समुद्र बहुत बड़ा होता है","समुद्र को साफ रखो"],
-["दिल्ली भारत की राजधानी है","लखनऊ उत्तर प्रदेश की राजधानी है","राजधानी याद करो"],
-["भारत में 28 राज्य हैं","हर राज्य की अपनी भाषा है","सब राज्यों का सम्मान करो"],
-["पृथ्वी पर 70% पानी है","फिर भी पीने का पानी कम है","पानी बचाओ"]
-];
-let COMPUTER=[
-["कंप्यूटर क्या है?","कंप्यूटर एक मशीन है जो काम तेज करती है","कंप्यूटर से डरो मत"],
-["माउस से क्या करते हैं?","माउस से क्लिक करते हैं","माउस को धीरे चलाओ"],
-["कीबोर्ड से क्या करते हैं?","कीबोर्ड से लिखते हैं","रोज टाइपिंग करो"],
-["मोबाइल भी कंप्यूटर है","मोबाइल से पढ़ाई भी होती है","मोबाइल को सही काम में लगाओ"],
-["इंटरनेट क्या है?","इंटरनेट से पूरी दुनिया जुड़ी है","इंटरनेट का अच्छा इस्तेमाल करो"],
-["गूगल क्या है?","गूगल से कुछ भी खोज सकते हैं","सही चीज खोजो"],
-["यूट्यूब से क्या सीखें?","यूट्यूब से पढ़ाई भी होती है","अच्छे वीडियो देखो"],
-["पासवर्ड क्या है?","पासवर्ड अपनी चाबी है, किसी को मत बताओ","पासवर्ड गुप्त रखो"],
-["ईमेल क्या है?","ईमेल से चिट्ठी भेजते हैं","ईमेल सीखो"],
-["नौकरी में कंप्यूटर क्यों जरूरी है?","आज हर नौकरी में कंप्यूटर चाहिए","कंप्यूटर सीखोगे तो नौकरी मिलेगी"]
-];
-let CAREER=[
-["कंप्यूटर सीखो","कंप्यूटर सीखोगे तो नौकरी मिलेगी","रोज 1 घंटा कंप्यूटर सीखो"],
-["अंग्रेजी बोलना सीखो","अंग्रेजी से इंटरव्यू में जीतोगे","रोज 5 वाक्य बोलो"],
-["इंटरव्यू कैसे देते हैं?","आँख में आँख मिलाकर, धीरे बोलो","डरो मत, हिम्मत रखो"],
-["किसान भी बड़ा आदमी है","खेती में भी विज्ञान है","खेती को छोटा मत समझो"],
-["दुकान कैसे चलाते हैं?","ईमानदारी से दुकान चलाओ","ईमानदार आदमी ही आगे बढ़ता है"],
-["पुलिस, फौज में कैसे जाएं?","पढ़ाई + दौड़ + हिम्मत","रोज दौड़ लगाओ"],
-["डॉक्टर कैसे बनते हैं?","बहुत पढ़ना पड़ता है, मेहनत करो","मेहनत से ही डॉक्टर बनोगे"],
-["टीचर कैसे बनते हैं?","पढ़ाई + बच्चों से प्यार","अच्छा टीचर सबका गुरु होता है"],
-["पैसे कैसे बचाएं?","कम खर्च, ज्यादा बचत","बचत ही भविष्य है"],
-["बड़ा आदमी कैसे बनते हैं?","रोज मेहनत, रोज पढ़ाई","हार मत मानो"]
-];
-let KAHANI=[
-["सेब का पेड़","एक था सेब का पेड़, उस पर लाल सेब लगते थे","मेहनत का फल मीठा होता है"],
-["ईमानदार लकड़हारा","लकड़हारे की कुल्हाड़ी नदी में गिर गई","ईमानदारी ही सबसे बड़ी दौलत"],
-["खरगोश और कछुआ","खरगोश तेज था, कछुआ धीरे चला, पर कछुआ जीता","धीरे-धीरे ही जीत मिलती है"],
-["लालची कुत्ता","कुत्ते को पानी में दूसरा कुत्ता दिखा","लालच बुरी बला है"],
-["बुद्धिमान कौआ","कौआ प्यासा था, उसने पत्थर डालकर पानी ऊपर किया","बुद्धि से हर काम हो जाता है"],
-["दो दोस्त","दो दोस्त जंगल में गए, भालू आया","सच्चा दोस्त मुसीबत में साथ देता है"],
-["शेर और चूहा","चूहे ने शेर को बचाया","छोटा भी काम आ सकता है"],
-["मेहनती किसान","किसान रोज खेत में मेहनत करता था","मेहनत कभी बेकार नहीं जाती"],
-["सच्चा बेटा","बेटा रोज माँ की सेवा करता था","माँ-बाप की सेवा ही धर्म है"],
-["नन्हा दीपक","छोटा दीपक अंधेरे में रोशनी देता था","छोटा होकर भी बड़ा काम करो"]
-];
-let SANSKAR=[
-["सुबह जल्दी उठो","सुबह उठकर पढ़ो, दिन अच्छा जाएगा","जल्दी उठना अच्छी आदत है"],
-["माँ-बाप का सम्मान करो","माँ-बाप से बड़ा कोई नहीं","रोज पैर छुओ"],
-["बड़ों को नमस्ते करो","नमस्ते से प्यार बढ़ता है","सबको नमस्ते बोलो"],
-["झूठ मत बोलो","झूठ से कोई आगे नहीं बढ़ता","हमेशा सच बोलो"],
-["खाना बर्बाद मत करो","किसान की मेहनत है","जितना खाओ, उतना लो"],
-["साफ-सफाई रखो","रोज नहाओ, कपड़े साफ रखो","साफ रहोगे तो बीमार नहीं होगे"],
-["दोस्तों से लड़ो मत","मिलकर रहो, मिलकर पढ़ो","दोस्ती सबसे बड़ी दौलत"],
-["गरीब की मदद करो","मदद करने से दिल बड़ा होता है","मदद करो, खुश रहो"],
-["गुस्सा मत करो","गुस्से से काम बिगड़ता है","शांत रहो, सोचकर बोलो"],
-["रोज भगवान को याद करो","मन शांत होता है","अच्छे काम करो"]
-];
-let GK=[
-["भारत की राजधानी क्या है?","दिल्ली","राजधानी याद करो"],
-["उत्तर प्रदेश की राजधानी क्या है?","लखनऊ","अपना राज्य जानो"],
-["भारत का राष्ट्रीय पशु क्या है?","बाघ","राष्ट्रीय प्रतीक याद करो"],
-["भारत का राष्ट्रीय पक्षी क्या है?","मोर","मोर बहुत सुंदर है"],
-["ताजमहल कहाँ है?","आगरा में","ताजमहल दुनिया का अजूबा है"],
-["गंगा नदी कहाँ से निकलती है?","हिमालय से","नदी को जानो"],
-["एक साल में कितने महीने होते हैं?","12 महीने","कैलेंडर सीखो"],
-["एक सप्ताह में कितने दिन होते हैं?","7 दिन","दिन याद करो"],
-["सूरज किस दिशा से निकलता है?","पूर्व से","दिशा सीखो"],
-["हम किस देश में रहते हैं?","भारत में","अपने देश पर गर्व करो"]
-];
+
+function agleStep(){
+curStep = curStep + 1;
+dikhaoStep();
+}
+
+// DATA - हर एक आइटम अलग लाइन में, ताकि टूटे नहीं
+var ABCD = [];
+ABCD.push(["🍎","A for Apple","एप्पल मतलब सेब","रोज एक सेब खाओ"]);
+ABCD.push(["⚽","B for Ball","बॉल मतलब गेंद","खेलो भी पढ़ो भी"]);
+ABCD.push(["🐱","C for Cat","कैट मतलब बिल्ली","जानवरों से प्यार करो"]);
+ABCD.push(["🐶","D for Dog","डॉग मतलब कुत्ता","कुत्ता वफादार होता है"]);
+ABCD.push(["🐘","E for Elephant","एलीफेंट मतलब हाथी","हाथी सबसे बड़ा जानवर"]);
+ABCD.push(["🐟","F for Fish","फिश मतलब मछली","मछली पानी में रहती है"]);
+ABCD.push(["🍇","G for Grapes","ग्रेप्स मतलब अंगूर","अंगूर मीठे होते हैं"]);
+ABCD.push(["🏠","H for House","हाउस मतलब घर","घर सबसे प्यारा"]);
+ABCD.push(["🍦","I for Icecream","आइसक्रीम मतलब कुल्फी","ज्यादा मीठा मत खाओ"]);
+ABCD.push(["🧃","J for Juice","जूस मतलब रस","रोज जूस पियो"]);
+ABCD.push(["🪁","K for Kite","काइट मतलब पतंग","पतंग उड़ाना अच्छा है"]);
+ABCD.push(["🦁","L for Lion","लायन मतलब शेर","शेर जंगल का राजा"]);
+ABCD.push(["🥭","M for Mango","मैंगो मतलब आम","आम फलों का राजा"]);
+ABCD.push(["👃","N for Nose","नोज मतलब नाक","नाक से सूंघते हैं"]);
+ABCD.push(["🍊","O for Orange","ऑरेंज मतलब संतरा","संतरा विटामिन देता है"]);
+ABCD.push(["✏️","P for Pencil","पेंसिल मतलब कलम","पेंसिल से लिखो"]);
+ABCD.push(["👸","Q for Queen","क्वीन मतलब रानी","रानी अच्छी होती है"]);
+ABCD.push(["🐰","R for Rabbit","रैबिट मतलब खरगोश","खरगोश तेज भागता है"]);
+ABCD.push(["☀️","S for Sun","सन मतलब सूरज","सूरज से रोशनी मिलती है"]);
+ABCD.push(["🐯","T for Tiger","टाइगर मतलब बाघ","बाघ तेज होता है"]);
+ABCD.push(["☂️","U for Umbrella","अम्ब्रेला मतलब छाता","बारिश में छाता लो"]);
+ABCD.push(["🎻","V for Violin","वायलिन मतलब बाजा","संगीत अच्छा है"]);
+ABCD.push(["🐋","W for Whale","व्हेल मतलब मछली","व्हेल सबसे बड़ी"]);
+ABCD.push(["🎄","X for Xmas","क्रिसमस मतलब त्योहार","सब त्योहार मनाओ"]);
+ABCD.push(["🧒","Y for YoYo","यायो मतलब खिलौना","खिलौने से खेलो"]);
+ABCD.push(["🦓","Z for Zebra","ज़ेबरा मतलब घोड़ा","ज़ेबरा धारीदार होता है"]);
+
+var VARN = [];
+VARN.push(["अ","अ से अनार"]);
+VARN.push(["आ","आ से आम"]);
+VARN.push(["इ","इ से इमली"]);
+VARN.push(["ई","ई से ईख"]);
+VARN.push(["उ","उ से उल्लू"]);
+VARN.push(["ऊ","ऊ से ऊन"]);
+VARN.push(["ऋ","ऋ से ऋषि"]);
+VARN.push(["ए","ए से एक"]);
+VARN.push(["ऐ","ऐ से ऐनक"]);
+VARN.push(["ओ","ओ से ओखली"]);
+VARN.push(["औ","औ से औरत"]);
+VARN.push(["क","क से कबूतर"]);
+VARN.push(["ख","ख से खरगोश"]);
+VARN.push(["ग","ग से गाय"]);
+VARN.push(["घ","घ से घर"]);
+VARN.push(["च","च से चम्मच"]);
+VARN.push(["छ","छ से छाता"]);
+VARN.push(["ज","ज से जग"]);
+VARN.push(["झ","झ से झंडा"]);
+VARN.push(["ट","ट से टमाटर"]);
+VARN.push(["ठ","ठ से ठठेरा"]);
+VARN.push(["ड","ड से डमरू"]);
+VARN.push(["ढ","ढ से ढक्कन"]);
+VARN.push(["त","त से तरबूज"]);
+VARN.push(["थ","थ से थाली"]);
+VARN.push(["द","द से दाल"]);
+VARN.push(["ध","ध से धनुष"]);
+VARN.push(["न","न से नल"]);
+VARN.push(["प","प से पतंग"]);
+VARN.push(["फ","फ से फल"]);
+VARN.push(["ब","ब से बकरी"]);
+VARN.push(["भ","भ से भालू"]);
+VARN.push(["म","म से मछली"]);
+VARN.push(["य","य से यज्ञ"]);
+VARN.push(["र","र से रथ"]);
+VARN.push(["ल","ल से लट्टू"]);
+VARN.push(["व","व से वन"]);
+VARN.push(["श","श से शेर"]);
+VARN.push(["स","स से सेब"]);
+VARN.push(["ह","ह से हाथी"]);
+VARN.push(["क्ष","क्ष से क्षत्रिय"]);
+VARN.push(["त्र","त्र से त्रिशूल"]);
+VARN.push(["ज्ञ","ज्ञ से ज्ञानी"]);
+
+var GINTI_H = ["एक","दो","तीन","चार","पाँच","छह","सात","आठ","नौ","दस","ग्यारह","बारह","तेरह","चौदह","पंद्रह","सोलह","सत्रह","अठारह","उन्नीस","बीस","इक्कीस","बाईस","तेईस","चौबीस","पच्चीस","छब्बीस","सत्ताईस","अट्ठाईस","उनतीस","तीस","इकतीस","बत्तीस","तैंतीस","चौंतीस","पैंतीस","छत्तीस","सैंतीस","अड़तीस","उनतालीस","चालीस","इकतालीस","बयालीस","तैंतालीस","चवालीस","पैंतालीस","छियालीस","सैंतालीस","अड़तालीस","उनचास","पचास","इक्यावन","बावन","तिरपन","चौवन","पचपन","छप्पन","सत्तावन","अट्ठावन","उनसठ","साठ","इकसठ","बासठ","तिरसठ","चौंसठ","पैंसठ","छियासठ","सड़सठ","अड़सठ","उनहत्तर","सत्तर","इकहत्तर","बहत्तर","तिहत्तर","चौहत्तर","पचहत्तर","छिहत्तर","सतहत्तर","अठहत्तर","उनासी","अस्सी","इक्यासी","बयासी","तिरासी","चौरासी","पचासी","छियासी","सत्तासी","अट्ठासी","नवासी","नब्बे","इक्यानवे","बानवे","तिरानवे","चौरानवे","पचानवे","छियानवे","सत्तानवे","अट्ठानवे","निन्यानवे","एक सौ"];
+
+var BOLNA = [];
+BOLNA.push(["How are you?","I am fine, thank you","जब कोई पूछे कैसा हो"]);
+BOLNA.push(["What is your name?","My name is Ram","नाम बताना हो तो"]);
+BOLNA.push(["Where do you live?","I live in my village","गाँव बताना हो तो"]);
+BOLNA.push(["Good Morning","Good Morning Sir","सुबह किसी से मिलो तो"]);
+BOLNA.push(["Thank you","Welcome","धन्यवाद बोलना हो तो"]);
+BOLNA.push(["Please help me","Sure, I will help you","मदद चाहिए तो"]);
+BOLNA.push(["I want water","Here is water","पानी चाहिए तो"]);
+BOLNA.push(["I am going to school","All the best","स्कूल जा रहे हो तो"]);
+BOLNA.push(["I like mango","Mango is sweet","आम पसंद है तो"]);
+BOLNA.push(["Good Night","Good Night","रात को सोते समय"]);
+
+var VIGYAN = [];
+VIGYAN.push(["पृथ्वी गोल है","पृथ्वी सूर्य के चारों तरफ घूमती है","सवाल पूछना ही विज्ञान है"]);
+VIGYAN.push(["पानी से जीवन है","बिना पानी कोई नहीं जी सकता","पानी बचाओ"]);
+VIGYAN.push(["पेड़ से ऑक्सीजन मिलती है","पेड़ लगाओ, जीवन बचाओ","पेड़ हमारे दोस्त हैं"]);
+VIGYAN.push(["सूरज से रोशनी मिलती है","सूरज पूर्व से निकलता है","सुबह जल्दी उठो"]);
+VIGYAN.push(["पौधे अपना भोजन खुद बनाते हैं","इसे प्रकाश संश्लेषण कहते हैं","पौधों को पानी दो"]);
+
+var ITIHAS = [];
+ITIHAS.push(["महात्मा गांधी","गांधी जी ने देश को आजाद कराया","सत्य और अहिंसा से जीते"]);
+ITIHAS.push(["भारत 15 अगस्त 1947 को आजाद हुआ","लंबी लड़ाई के बाद आजादी मिली","आजादी की कीमत समझो"]);
+ITIHAS.push(["भगत सिंह","भगत सिंह ने देश के लिए जान दी","देश के लिए जीना सीखो"]);
+ITIHAS.push(["रानी लक्ष्मीबाई","झाँसी की रानी बहुत बहादुर थीं","बहादुरी से जियो"]);
+ITIHAS.push(["डॉ. अंबेडकर","संविधान बनाया","पढ़ाई से ही आगे बढ़ोगे"]);
+
+var BHUGOL = [];
+BHUGOL.push(["पृथ्वी पर 7 महाद्वीप हैं","एशिया सबसे बड़ा है","दुनिया को जानो"]);
+BHUGOL.push(["भारत एशिया में है","भारत की राजधानी दिल्ली है","अपने देश को जानो"]);
+BHUGOL.push(["गंगा सबसे पवित्र नदी है","गंगा हिमालय से निकलती है","नदी को साफ रखो"]);
+BHUGOL.push(["हिमालय सबसे ऊँचा पहाड़ है","माउंट एवरेस्ट सबसे ऊँचा","पहाड़ों से प्यार करो"]);
+BHUGOL.push(["भारत में 28 राज्य हैं","हर राज्य की अपनी भाषा है","सबका सम्मान करो"]);
+
+var COMPUTER = [];
+COMPUTER.push(["कंप्यूटर क्या है?","कंप्यूटर एक मशीन है जो काम तेज करती है","कंप्यूटर से डरो मत"]);
+COMPUTER.push(["माउस से क्या करते हैं?","माउस से क्लिक करते हैं","माउस को धीरे चलाओ"]);
+COMPUTER.push(["कीबोर्ड से क्या करते हैं?","कीबोर्ड से लिखते हैं","रोज टाइपिंग करो"]);
+COMPUTER.push(["इंटरनेट क्या है?","इंटरनेट से पूरी दुनिया जुड़ी है","इंटरनेट का अच्छा इस्तेमाल करो"]);
+COMPUTER.push(["पासवर्ड क्या है?","पासवर्ड अपनी चाबी है, किसी को मत बताओ","पासवर्ड गुप्त रखो"]);
+
+var CAREER = [];
+CAREER.push(["कंप्यूटर सीखो","कंप्यूटर सीखोगे तो नौकरी मिलेगी","रोज 1 घंटा कंप्यूटर सीखो"]);
+CAREER.push(["अंग्रेजी बोलना सीखो","अंग्रेजी से इंटरव्यू में जीतोगे","रोज 5 वाक्य बोलो"]);
+CAREER.push(["इंटरव्यू कैसे देते हैं?","आँख में आँख मिलाकर, धीरे बोलो","डरो मत, हिम्मत रखो"]);
+CAREER.push(["पैसे कैसे बचाएं?","कम खर्च, ज्यादा बचत","बचत ही भविष्य है"]);
+CAREER.push(["बड़ा आदमी कैसे बनते हैं?","रोज मेहनत, रोज पढ़ाई","हार मत मानो"]);
+
+var KAHANI = [];
+KAHANI.push(["सेब का पेड़","एक था सेब का पेड़, उस पर लाल सेब लगते थे","मेहनत का फल मीठा होता है"]);
+KAHANI.push(["खरगोश और कछुआ","खरगोश तेज था, कछुआ धीरे चला, पर कछुआ जीता","धीरे-धीरे ही जीत मिलती है"]);
+KAHANI.push(["लालची कुत्ता","कुत्ते को पानी में दूसरा कुत्ता दिखा","लालच बुरी बला है"]);
+KAHANI.push(["बुद्धिमान कौआ","कौआ प्यासा था, उसने पत्थर डालकर पानी ऊपर किया","बुद्धि से हर काम हो जाता है"]);
+KAHANI.push(["सच्चा बेटा","बेटा रोज माँ की सेवा करता था","माँ-बाप की सेवा ही धर्म है"]);
+
+var SANSKAR = [];
+SANSKAR.push(["सुबह जल्दी उठो","सुबह उठकर पढ़ो, दिन अच्छा जाएगा","जल्दी उठना अच्छी आदत है"]);
+SANSKAR.push(["माँ-बाप का सम्मान करो","माँ-बाप से बड़ा कोई नहीं","रोज पैर छुओ"]);
+SANSKAR.push(["झूठ मत बोलो","झूठ से कोई आगे नहीं बढ़ता","हमेशा सच बोलो"]);
+SANSKAR.push(["खाना बर्बाद मत करो","किसान की मेहनत है","जितना खाओ, उतना लो"]);
+SANSKAR.push(["दोस्तों से लड़ो मत","मिलकर रहो, मिलकर पढ़ो","दोस्ती सबसे बड़ी दौलत"]);
+
 function getList(){
-if(curTopic=='abcd'){return ABCD;}
-if(curTopic=='varn'){return VARN;}
-if(curTopic=='bolna'){return BOLNA;}
-if(curTopic=='english'){return ENGLISH;}
-if(curTopic=='vigyan'){return VIGYAN;}
-if(curTopic=='itihas'){return ITIHAS;}
-if(curTopic=='bhugol'){return BHUGOL;}
-if(curTopic=='computer'){return COMPUTER;}
-if(curTopic=='career'){return CAREER;}
-if(curTopic=='kahani'){return KAHANI;}
-if(curTopic=='sanskar'){return SANSKAR;}
-if(curTopic=='khel'){return GK;}
+if(curTopic=="abcd"){return ABCD;}
+if(curTopic=="varn"){return VARN;}
+if(curTopic=="bolna"){return BOLNA;}
+if(curTopic=="vigyan"){return VIGYAN;}
+if(curTopic=="itihas"){return ITIHAS;}
+if(curTopic=="bhugol"){return BHUGOL;}
+if(curTopic=="computer"){return COMPUTER;}
+if(curTopic=="career"){return CAREER;}
+if(curTopic=="kahani"){return KAHANI;}
+if(curTopic=="sanskar"){return SANSKAR;}
 return ABCD;
 }
+
 function dikhaoStep(){
-let list=getList();
-if(curTopic=='ginti'){
+var list = getList();
+if(curTopic=="ginti"){
 if(curStep>=GINTI_H.length){curStep=0;}
-let n=GINTI_H[curStep];
-show("🔢",n+" - गिनती","गिनती सीख रहे हैं", (curStep+1)+" = "+n,"गिनती से ही गणित शुरू होता है","स्टेप "+(curStep+1)+" / "+GINTI_H.length);
-lastQ="GINTI"+curStep;
-let t=(curStep+1)+" को "+n+" कहते हैं। अब तुम बोलो।";
-bolo(t,()=>{suno();});
+var n = GINTI_H[curStep];
+show("🔢",n+" - गिनती","गिनती सीख रहे हैं",(curStep+1)+" = "+n,"गिनती से ही गणित शुरू होता है","स्टेप "+(curStep+1)+" / "+GINTI_H.length);
+bolo((curStep+1)+" को "+n+" कहते हैं। अब तुम बोलो।");
 return;
 }
-if(curTopic=='pahada'){
+if(curTopic=="pahada"){
 if(curStep>=200){curStep=0;}
-let tableNum=Math.floor(curStep/10)+1;
-let mul=(curStep%10)+1;
-let ans=tableNum*mul;
-show("✖️",tableNum+" का पहाड़ा",tableNum+" का पहाड़ा सीख रहे हैं",tableNum+" x "+mul+" = "+ans,"पहाड़ा याद होगा तो गणित आसान होगा","स्टेप "+(curStep+1)+" / 200");
-lastQ="PAHADA"+curStep;
-let t=tableNum+" गुणा "+mul+" बराबर "+ans+"। अब तुम बोलो।";
-bolo(t,()=>{suno();});
+var tn = Math.floor(curStep/10)+1;
+var ml = (curStep%10)+1;
+var ans = tn*ml;
+show("✖️",tn+" का पहाड़ा",tn+" का पहाड़ा सीख रहे हैं",tn+" x "+ml+" = "+ans,"पहाड़ा याद होगा तो गणित आसान होगा","स्टेप "+(curStep+1)+" / 200");
+bolo(tn+" गुणा "+ml+" बराबर "+ans+"। अब तुम बोलो।");
 return;
 }
-if(curTopic=='jod'||curTopic=='ghatav'||curTopic=='guna'||curTopic=='bhag'){
-let a=(curStep%10)+2;
-let b=(curStep%5)+1;
-let q="";let ans=0;
-if(curTopic=='jod'){q=a+" + "+b;ans=a+b;}
-if(curTopic=='ghatav'){q=(a+5)+" - "+a;ans=5;}
-if(curTopic=='guna'){q=a+" x "+b;ans=a*b;}
-if(curTopic=='bhag'){q=(a*b)+" / "+a;ans=b;}
+if(curTopic=="jod"||curTopic=="ghatav"||curTopic=="guna"||curTopic=="bhag"){
 if(curStep>=20){curStep=0;}
-show("➕",q+" = "+ans,"गणित सीख रहे हैं",q+" = "+ans,"गणित से डरो मत, रोज अभ्यास करो","स्टेप "+(curStep+1)+" / 20");
-lastQ="MATHS"+curStep;
-let t=q+" बराबर "+ans+"। अब तुम बोलो।";
-bolo(t,()=>{suno();});
+var a = (curStep%10)+2;
+var b = (curStep%5)+2;
+var q = ""; var ans2 = 0; var ex = "";
+if(curTopic=="jod"){ q = a+" + "+b; ans2 = a+b; ex = a+" टॉफी + "+b+" टॉफी = "+ans2+" टॉफी"; }
+if(curTopic=="ghatav"){ var big = a+b; q = big+" - "+a; ans2 = b; ex = big+" में से "+a+" गए, बचे "+ans2; }
+if(curTopic=="guna"){ q = a+" x "+b; ans2 = a*b; ex = a+" थैली में "+b+"-"+b+" आम = "+ans2; }
+if(curTopic=="bhag"){ var tot = a*b; q = tot+" / "+a; ans2 = b; ex = tot+" टॉफी "+a+" दोस्तों में = "+ans2+"-"+ans2; }
+show("➕",q+" = "+ans2,"गणित सीख रहे हैं",ex,"गणित से डरो मत, रोज अभ्यास करो","स्टेप "+(curStep+1)+" / 20");
+bolo(q+" बराबर "+ans2+"। अब तुम बोलो।");
 return;
 }
 if(curStep>=list.length){curStep=0;}
-let d=list[curStep];
-if(curTopic=='abcd'){
+var d = list[curStep];
+if(curTopic=="abcd"){
 show(d[0],d[1],d[1]+" सीख रहे हैं",d[1]+" - "+d[2],d[3],"स्टेप "+(curStep+1)+" / "+list.length);
-lastQ="ABCD"+curStep;
-let t=d[1]+"। "+d[2]+"। अब तुम बोलो। "+d[1]+" क्या होता है?";
-bolo(t,()=>{suno();});
+bolo(d[1]+"। "+d[2]+"। अब तुम बोलो।");
 return;
 }
-if(curTopic=='varn'){
+if(curTopic=="varn"){
 show(d[0],d[1],"वर्णमाला सीख रहे हैं",d[1],"हिन्दी हमारी मातृभाषा है","स्टेप "+(curStep+1)+" / "+list.length);
-lastQ="VARN"+curStep;
-bolo(d[1]+"। अब तुम बोलो।",()=>{suno();});
+bolo(d[1]+"। अब तुम बोलो।");
 return;
 }
-if(curTopic=='bolna'){
+if(curTopic=="bolna"){
 show("🗣️",d[0],"अंग्रेजी बोलना सीख रहे हैं",d[0]+" - "+d[1],d[2],"स्टेप "+(curStep+1)+" / "+list.length);
-lastQ="BOLNA"+curStep;
-let t=d[0]+" तो बोलो, "+d[1]+"। अब तुम बोलो।";
-bolo(t,()=>{suno();});
+bolo(d[0]+" तो बोलो, "+d[1]+"। अब तुम बोलो।");
 return;
 }
-if(curTopic=='english'){
-show("📖",d[0]+" = "+d[1],"English शब्द सीख रहे हैं",d[0]
+show("📚",d[0],d[0]+" सीख रहे हैं",d[1],d[2],"स्टेप "+(curStep+1)+" / "+list.length);
+bolo(d[0]+"। "+d[1]+"। अब तुम बोलो।");
+}
+
+function jawabDo(s){
+if(s.indexOf("abcd")!==-1){openMenu("abcd");return;}
+if(s.indexOf("वर्ण")!==-1){openMenu("varn");return;}
+if(s.indexOf("गिनती")!==-1){openMenu("ginti");return;}
+if(s.indexOf("पहाड़ा")!==-1){openMenu("pahada");return;}
+if(s.indexOf("जोड़")!==-1){openMenu("jod");return;}
+if(s.indexOf("घटाव")!==-1){openMenu("ghatav");return;}
+if(s.indexOf("गुणा")!==-1){openMenu("guna");return;}
+if(s.indexOf("भाग")!==-1){openMenu("bhag");return;}
+if(s.indexOf("बोलना")!==-1){openMenu("bolna");return;}
+if(s.indexOf("विज्ञान")!==-1){openMenu("vigyan");return;}
+if(s.indexOf("इतिहास")!==-1){openMenu("itihas");return;}
+if(s.indexOf("भूगोल")!==-1){openMenu("bhugol");return;}
+if(s.indexOf("कंप्यूटर")!==-1){openMenu("computer");return;}
+if(s.indexOf("करियर")!==-1){openMenu("career");return;}
+if(s.indexOf("कहानी")!==-1){openMenu("kahani");return;}
+if(s.indexOf("संस्कार")!==-1){openMenu("sanskar");return;}
+if(s.indexOf("आगे")!==-1){agleStep();return;}
+bolo("शाबाश बेटा। बहुत अच्छा बोला। अब आगे चलते हैं।");
+setTimeout(function(){ curStep = curStep + 1; dikhaoStep(); }, 1500);
+}
+
+function openMenu(k){
+curTopic = k;
+curStep = 0;
+dikhaoStep();
+}
+
+// बटन को यहाँ जोड़ रहे हैं - onclick नहीं, इसीलिए टूटेगा नहीं
+document.getElementById("btnTest").addEventListener("click", function(){
+show("✅","TEST सफल","बटन काम कर रहा है","TEST दबाया तो ये दिखा","अब ABCD दबाओ","TEST OK");
+bolo("बटन काम कर रहा है। अब ABCD दबाओ।");
+});
+document.getElementById("btnStart").addEventListener("click", startSchool);
+document.getElementById("btnMic").addEventListener("click", suno);
+document.getElementById("btnNext").addEventListener("click", agleStep);
+document.getElementById("c_abcd").addEventListener("click", function(){ openMenu("abcd"); });
+document.getElementById("c_varn").addEventListener("click", function(){ openMenu("varn"); });
+document.getElementById("c_ginti").addEventListener("click", function(){ openMenu("ginti"); });
+document.getElementById("c_pahada").addEventListener("click", function(){ openMenu("pahada"); });
+document.getElementById("c_jod").addEventListener("click", function(){ openMenu("jod"); });
+document.getElementById("c_ghatav").addEventListener("click", function(){ openMenu("ghatav"); });
+document.getElementById("c_guna").addEventListener("click", function(){ openMenu("guna"); });
+document.getElementById("c_bhag").addEventListener("click", function(){ openMenu("bhag"); });
+document.getElementById("c_bolna").addEventListener("click", function(){ openMenu("bolna"); });
+document.getElementById("c_vigyan").addEventListener("click", function(){ openMenu("vigyan"); });
+document.getElementById("c_itihas").addEventListener("click", function(){ openMenu("itihas"); });
+document.getElementById("c_bhugol").addEventListener("click", function(){ openMenu("bhugol"); });
+document.getElementById("c_computer").addEventListener("click", function(){ openMenu("computer"); });
+document.getElementById("c_career").addEventListener("click", function(){ openMenu("career"); });
+document.getElementById("c_kahani").addEventListener("click", function(){ openMenu("kahani"); });
+document.getElementById("c_sanskar").addEventListener("click", function(){ openMenu("sanskar"); });
+</script>
+</body>
+</html>
