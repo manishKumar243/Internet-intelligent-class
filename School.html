@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School - IIC School</title>
+<style>
+body{margin:0;font-family:Arial;text-align:center;background:#E3F2FD}
+h1{color:#1565C0;margin-top:20px}
+button{width:90%;max-width:320px;padding:14px;margin:8px;font-size:19px;border:none;border-radius:14px;background:#1565C0;color:white}
+button.yellow{background:#FFC107;color:black}
+button.green{background:#2E7D32}
+.box{background:white;padding:18px;border-radius:18px;margin:15px;text-align:left}
+input{width:95%;padding:12px;margin:6px 0;font-size:17px;border-radius:10px;border:2px solid #1565C0}
+a{color:#1565C0;font-size:18px}
+</style>
+</head>
+<body>
+
+<h1>🏫 IIC School</h1>
+<p>Internet Intelligent Class</p>
+<a href="index.html">⬅ Home पर वापस</a>
+
+<!-- STUDENTS -->
+<div class="box">
+<h2>👧🧒 Students - बच्चों की लिस्ट</h2>
+<input id="sName" placeholder="बच्चे का नाम लिखो">
+<input id="sClass" placeholder="कक्षा लिखो - जैसे कक्षा 1">
+<button class="green" onclick="addStudent()">+ बच्चा जोड़ो</button>
+<p id="sList">अभी कोई बच्चा नहीं जुड़ा है।</p>
+</div>
+
+<!-- FEES -->
+<div class="box">
+<h2>💰 Fees - फीस का हिसाब</h2>
+<input id="fName" placeholder="बच्चे का नाम">
+<input id="fAmt" placeholder="फीस कितनी - जैसे 200" type="number">
+<button class="yellow" onclick="addFees()">+ फीस जोड़ो</button>
+<p id="fList">अभी कोई फीस नहीं जुड़ी है।</p>
+</div>
+
+<!-- NOTICE -->
+<div class="box">
+<h2>📢 Notice - स्कूल का नोटिस</h2>
+<p>📌 कल स्कूल में क्विज़ होगा - सब बच्चे तैयार रहें।</p>
+<p>📌 फीस इस महीने की 10 तारीख तक जमा करें।</p>
+<p>📌 नर्सरी के बच्चों की कविता प्रतियोगिता होगी।</p>
+</div>
+
+<button onclick="window.location.href='index.html'">🏠 Home</button>
+
+<script>
+let students = [];
+function addStudent(){
+let n = document.getElementById('sName').value;
+let c = document.getElementById('sClass').value;
+if(n==""){alert("पहले नाम लिखो");return;}
+students.push(n+" - "+c);
+document.getElementById('sList').innerHTML = "✅ " + students.join("<br>✅ ");
+document.getElementById('sName').value="";
+document.getElementById('sClass').value="";
+}
+let fees = [];
+function addFees(){
+let n = document.getElementById('fName').value;
+let a = document.getElementById('fAmt').value;
+if(n==""||a==""){alert("नाम और फीस दोनों लिखो");return;}
+fees.push(n+" - Rs."+a+" जमा");
+document.getElementById('fList').innerHTML = "✅ " + fees.join("<br>✅ ");
+document.getElementById('fName').value="";
+document.getElementById('fAmt').value="";
+}
+</script>
+</body>
+</html>
