@@ -2,211 +2,84 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IIC School - Class Wise</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IIC School - Internet Intelligent Class</title>
 <style>
-body{background:#E3F2FD;text-align:center;font-family:sans-serif;margin:0;padding:10px}
-.top{background:#1565C0;color:white;padding:12px;border-radius:15px}
-.logo{font-size:50px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
-.card{background:white;padding:14px;border-radius:15px;font-size:16px;border:2px solid #90CAF9}
-.card2{background:white;padding:14px;border-radius:15px;font-size:16px;border:2px solid #FFCC80}
-#showBox{background:white;padding:15px;border-radius:15px;margin-top:10px}
-#emoji{font-size:70px}
-#showTitle{font-size:23px}
-#showText{font-size:18px}
-#showExample{background:#E8F5E9;padding:10px;border-radius:10px}
-#showAdvice{background:#FFF9C4;padding:10px;border-radius:10px;margin-top:8px}
-button{width:95%;padding:15px;font-size:19px;color:white;border:none;border-radius:20px;margin-top:8px}
-#btnBack{background:#616161}
-#btnMic{background:#E65100}
-#btnNext{background:#1565C0}
-#btnPrev{background:#00897B}
-#btnAsk{background:#6A1B9A}
-input{width:92%;padding:14px;font-size:18px;border-radius:12px;border:2px solid #90CAF9;margin-top:10px}
-#askBox{background:white;padding:12px;border-radius:15px;margin-top:10px}
+body{margin:0;font-family:Arial;text-align:center;background:#FFF9C4}
+.screen{display:none;padding:20px}
+.screen.active{display:block}
+h1{font-size:42px;color:#1565C0;margin-top:60px}
+h2{font-size:28px}
+button{width:90%;max-width:320px;padding:15px;margin:10px;font-size:20px;border:none;border-radius:15px;background:#1565C0;color:white}
+button.yellow{background:#FFC107;color:black}
+input,select{width:90%;max-width:320px;padding:14px;margin:8px;font-size:18px;border-radius:12px;border:2px solid #1565C0}
+.box{background:white;padding:20px;border-radius:20px;margin:15px}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo">🎓</div><h2>IIC - गाँव वाला स्कूल</h2><p id="topSub">क्लास चुनो - नर्सरी से 12 तक</p></div>
-<p id="status">नमस्ते बेटा - अपनी क्लास चुनो</p>
-<button id="btnBack">🏠 होम - सारी क्लास दिखाओ</button>
 
-<div id="classGrid" class="grid"></div>
-<div id="subjectGrid" class="grid"></div>
-
-<div id="showBox">
-<div id="emoji">👋</div>
-<h2 id="showTitle">अपनी क्लास चुनो</h2>
-<p id="showText">ऊपर से क्लास दबाओ, फिर सब्जेक्ट, फिर पढ़ाई शुरू</p>
-<p><b>उदाहरण:</b></p><p id="showExample">Class 1 में - अ से अनार, A for Apple</p>
-<p><b>एडवाइस:</b></p><p id="showAdvice">रोज थोड़ा-थोड़ा पढ़ो, बड़े आदमी बनोगे</p>
-<p><b>स्टेप:</b></p><p id="showStep">-</p>
+<!-- 1. SPLASH -->
+<div id="splash" class="screen active">
+<h1>IIC School</h1>
+<p style="font-size:22px">Internet Intelligent Class</p>
+<p>📚 पढ़ो - खेलो - सीखो 📚</p>
+<p>Loading...</p>
 </div>
 
-<button id="btnPrev">⏮️ पिछला पाठ</button>
-<button id="btnNext">⏭️ अगला पाठ - आगे बढ़ो</button>
-<button id="btnMic">🎤 माइक दबाकर बोलकर पूछो</button>
-
-<div id="askBox">
-<b>🙋 बच्चा कुछ भी पूछो - टीचर जवाब देगा</b><br>
-<input id="askInput" placeholder="जैसे - पहाड़ा क्या होता है? गांधी जी कौन थे?">
-<button id="btnAsk">💬 जवाब पूछो</button>
-<p id="askAns" style="font-size:18px;background:#E3F2FD;padding:10px;border-radius:10px">यहाँ जवाब आएगा</p>
+<!-- 2. LANGUAGE -->
+<div id="lang" class="screen">
+<h2>भाषा चुनें / Choose Language</h2>
+<button onclick="show('login')">हिंदी</button>
+<button class="yellow" onclick="show('login')">English</button>
 </div>
-<p>© 2026 IIC School - Manish Kumar</p>
+
+<!-- 3. PARENT LOGIN -->
+<div id="login" class="screen">
+<h2>Parent Login</h2>
+<div class="box">
+<input placeholder="माता-पिता का नाम"><br>
+<input placeholder="मोबाइल नंबर" type="number"><br>
+<button onclick="show('child')">आगे बढ़ें</button>
+</div>
+</div>
+
+<!-- 4. CHILD INFO -->
+<div id="child" class="screen">
+<h2>बच्चे की जानकारी</h2>
+<div class="box">
+<input placeholder="बच्चे का नाम"><br>
+<select>
+<option>कक्षा चुनें</option>
+<option>नर्सरी</option>
+<option>LKG / UKG</option>
+<option>कक्षा 1</option>
+<option>कक्षा 2</option>
+<option>कक्षा 3</option>
+<option>कक्षा 4</option>
+<option>कक्षा 5</option>
+</select><br>
+<button onclick="show('home')">शुरू करें</button>
+</div>
+</div>
+
+<!-- 5. HOME -->
+<div id="home" class="screen">
+<h1 style="margin-top:20px">IIC School</h1>
+<p>Internet Intelligent Class</p>
+<div class="box"><h2>📖 सीखो</h2><button>सीखना शुरू करो</button></div>
+<div class="box"><h2>🎮 खेलो</h2><button class="yellow">खेलना शुरू करो</button></div>
+<div class="box"><h2>🏆 क्विज़</h2><button>क्विज़ दो</button></div>
+<div class="box"><h2>🏫 School</h2><button>School - Students / Fees / Notice</button></div>
+<div class="box"><h2>👨‍👩‍👧 Parent Dashboard</h2><button>प्रगति देखो</button></div>
+</div>
 
 <script>
-var curClass = "";
-var curSub = "";
-var curStep = 0;
-var curList = [];
-
-function bolo(t){
-try{speechSynthesis.cancel();}catch(e){}
-try{var u=new SpeechSynthesisUtterance(t);u.lang="hi-IN";u.rate=0.85;speechSynthesis.speak(u);}catch(e){}
+function show(id){
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
 }
-function show(e,t,txt,ex,ad,step){
-document.getElementById("emoji").textContent=e;
-document.getElementById("showTitle").textContent=t;
-document.getElementById("showText").textContent=txt;
-document.getElementById("showExample").textContent=ex;
-document.getElementById("showAdvice").textContent=ad;
-document.getElementById("showStep").textContent=step;
-document.getElementById("status").textContent=t;
-}
-function L(t,ex,ad){ return [t,ex,ad]; }
-
-// हर क्लास का अपना पाठ - छोटी लाइन में, ताकि टूटे नहीं
-var DATA = {};
-DATA["नर्सरी"] = {};
-DATA["नर्सरी"]["ABCD"] = [L("A for Apple","A for Apple - एप्पल मतलब सेब","रोज एक सेब खाओ"),L("B for Ball","B for Ball - बॉल मतलब गेंद","खेलो भी पढ़ो भी"),L("C for Cat","C for Cat - कैट मतलब बिल्ली","जानवरों से प्यार करो"),L("D for Dog","D for Dog - डॉग मतलब कुत्ता","कुत्ता वफादार होता है"),L("E for Elephant","E for Elephant - हाथी","हाथी सबसे बड़ा जानवर")];
-DATA["नर्सरी"]["वर्णमाला"] = [L("अ से अनार","अ से अनार","अ से शुरू करो"),L("आ से आम","आ से आम","आम फलों का राजा"),L("इ से इमली","इ से इमली","इमली खट्टी होती है"),L("ई से ईख","ई से ईख","ईख से चीनी बनती है"),L("उ से उल्लू","उ से उल्लू","उल्लू रात में जागता है")];
-DATA["नर्सरी"]["गिनती"] = [L("1 - एक","1 आम","एक से शुरू करो"),L("2 - दो","2 आम","दो हाथ होते हैं"),L("3 - तीन","3 आम","तीन रंग"),L("4 - चार","4 आम","चार पहिए"),L("5 - पाँच","5 उँगलियाँ","पाँच उँगलियाँ")];
-DATA["नर्सरी"]["कहानी"] = [L("सेब का पेड़","एक था सेब का पेड़","मेहनत का फल मीठा होता है"),L("खरगोश और कछुआ","कछुआ धीरे चला पर जीत गया","धीरे-धीरे ही जीत मिलती है")];
-
-DATA["LKG"] = {};
-DATA["LKG"]["ABCD"] = [L("F for Fish","F for Fish - मछली","मछली पानी में रहती है"),L("G for Grapes","G for Grapes - अंगूर","अंगूर मीठे होते हैं"),L("H for House","H for House - घर","घर सबसे प्यारा"),L("I for Icecream","I for Icecream - कुल्फी","ज्यादा मीठा मत खाओ"),L("J for Juice","J for Juice - रस","रोज जूस पियो")];
-DATA["LKG"]["वर्णमाला"] = [L("ऊ से ऊन","ऊ से ऊन","ऊन से स्वेटर बनता है"),L("ऋ से ऋषि","ऋ से ऋषि","ऋषि ज्ञानी होते हैं"),L("ए से एक","ए से एक","एक से शुरू करो"),L("ऐ से ऐनक","ऐ से ऐनक","ऐनक से देखते हैं"),L("ओ से ओखली","ओ से ओखली","ओखली में कूटते हैं")];
-DATA["LKG"]["गिनती"] = [L("6 - छह","6 आम","छह दिन स्कूल"),L("7 - सात","7 रंग","सात रंग इंद्रधनुष में"),L("8 - आठ","8 आम","आठ पैर मकड़ी के"),L("9 - नौ","9 आम","नौ ग्रह"),L("10 - दस","10 उँगलियाँ","दस तक गिनना आ गया")];
-DATA["LKG"]["अंग्रेजी बोलना"] = [L("What is your name?","My name is Ram","नाम बताना सीखो"),L("How are you?","I am fine","हाल पूछना सीखो"),L("Good Morning","Good Morning Sir","सुबह नमस्ते बोलो")];
-
-DATA["UKG"] = {};
-DATA["UKG"]["ABCD"] = [L("K for Kite","K for Kite - पतंग","पतंग उड़ाना अच्छा है"),L("L for Lion","L for Lion - शेर","शेर जंगल का राजा"),L("M for Mango","M for Mango - आम","आम फलों का राजा"),L("N for Nose","N for Nose - नाक","नाक से सूंघते हैं"),L("O for Orange","O for Orange - संतरा","संतरा विटामिन देता है")];
-DATA["UKG"]["वर्णमाला"] = [L("क से कबूतर","क से कबूतर","कबूतर शांति का प्रतीक"),L("ख से खरगोश","ख से खरगोश","खरगोश तेज भागता है"),L("ग से गाय","ग से गाय","गाय माता है"),L("घ से घर","घ से घर","घर सबसे प्यारा"),L("च से चम्मच","च से चम्मच","चम्मच से खाते हैं")];
-DATA["UKG"]["गणित"] = [L("2 + 2 = 4","2 टॉफी + 2 टॉफी = 4","जोड़ मतलब मिलाना"),L("3 + 2 = 5","3 आम + 2 आम = 5","जोड़ सीखो"),L("5 - 2 = 3","5 में से 2 गए, बचे 3","घटाव मतलब कम करना"),L("4 + 1 = 5","4 + 1 = 5","रोज जोड़ करो")];
-DATA["UKG"]["अंग्रेजी बोलना"] = [L("I want water","Here is water","पानी माँगना सीखो"),L("Thank you","Welcome","धन्यवाद बोलो"),L("Please help me","Sure","मदद माँगना सीखो")];
-
-var CLASSES = ["नर्सरी","LKG","UKG","1","2","3","4","5","6","7","8","9","10","11","12"];
-function makeClassData(){
-var i, c, sub;
-for(i=0;i<CLASSES.length;i++){
-c = CLASSES[i];
-if(!DATA[c]){ DATA[c] = {}; }
-if(!DATA[c]["हिन्दी"]){ DATA[c]["हिन्दी"] = [L("हिन्दी - "+c,"Class "+c+" की हिन्दी - अ से ज्ञ तक","हिन्दी हमारी मातृभाषा है"),L("वर्णमाला - "+c,"अ, आ, इ, ई, उ, ऊ","रोज वर्णमाला बोलो"),L("शब्द - "+c,"अनार, आम, इमली, ईख","रोज 5 शब्द याद करो")]; }
-if(!DATA[c]["English"]){ DATA[c]["English"] = [L("English - Class "+c,"A to Z, Words","रोज 5 English शब्द याद करो"),L("How are you?","I am fine, thank you","अंग्रेजी बोलने से डरो मत"),L("My name is...","My name is Ram","अपना नाम अंग्रेजी में बोलो")]; }
-if(!DATA[c]["गणित"]){ DATA[c]["गणित"] = [L("गणित - Class "+c,"जोड़, घटाव, गुणा, भाग","गणित से डरो मत"),L("पहाड़ा - "+c,"2 का पहाड़ा - 2,4,6,8,10","पहाड़ा रोज बोलो"),L("जोड़ - "+c,"5 + 5 = 10","जोड़ मतलब मिलाना")]; }
-if(!DATA[c]["विज्ञान"]){ DATA[c]["विज्ञान"] = [L("विज्ञान - Class "+c,"पृथ्वी गोल है","सवाल पूछना ही विज्ञान है"),L("पानी से जीवन है","बिना पानी कोई नहीं जी सकता","पानी बचाओ"),L("पेड़ से ऑक्सीजन मिलती है","पेड़ लगाओ","पेड़ हमारे दोस्त हैं")]; }
-if(!DATA[c]["इतिहास"]){ DATA[c]["इतिहास"] = [L("इतिहास - Class "+c,"गांधी जी ने देश आजाद कराया","इतिहास से सीखो"),L("भगत सिंह","देश के लिए जान दी","देश के लिए जियो"),L("रानी लक्ष्मीबाई","बहुत बहादुर थीं","बहादुरी से जियो")]; }
-if(!DATA[c]["कहानी"]){ DATA[c]["कहानी"] = [L("कहानी - Class "+c,"सेब का पेड़","मेहनत का फल मीठा होता है"),L("बुद्धिमान कौआ","पत्थर डालकर पानी ऊपर किया","बुद्धि से हर काम हो जाता है")]; }
-if(c=="9"||c=="10"||c=="11"||c=="12"){
-if(!DATA[c]["करियर"]){ DATA[c]["करियर"] = [L("करियर - Class "+c,"कंप्यूटर सीखो","कंप्यूटर से नौकरी मिलेगी"),L("इंटरव्यू","आँख में आँख मिलाकर बोलो","डरो मत"),L("अंग्रेजी बोलना","रोज 5 वाक्य बोलो","अंग्रेजी से जीतोगे")]; }
-if(!DATA[c]["कंप्यूटर"]){ DATA[c]["कंप्यूटर"] = [L("कंप्यूटर क्या है?","कंप्यूटर काम तेज करता है","कंप्यूटर से डरो मत"),L("इंटरनेट क्या है?","पूरी दुनिया जुड़ी है","अच्छा इस्तेमाल करो")]; }
-}
-}
-}
-makeClassData();
-
-function showClasses(){
-document.getElementById("topSub").textContent = "क्लास चुनो - नर्सरी से 12 तक";
-var g = document.getElementById("classGrid");
-var s = document.getElementById("subjectGrid");
-g.innerHTML = ""; s.innerHTML = "";
-var i, d;
-for(i=0;i<CLASSES.length;i++){
-d = document.createElement("div");
-d.className = "card";
-d.textContent = CLASSES[i]=="1" ? "Class 1" : CLASSES[i]=="नर्सरी" ? "नर्सरी" : CLASSES[i]=="LKG" ? "LKG" : CLASSES[i]=="UKG" ? "UKG" : "Class "+CLASSES[i];
-(function(cc){ d.addEventListener("click", function(){ openClass(cc); }); })(CLASSES[i]);
-g.appendChild(d);
-}
-show("🎓","अपनी क्लास चुनो","ऊपर से क्लास दबाओ","नर्सरी में ABCD, Class 5 में गणित-विज्ञान","रोज थोड़ा-थोड़ा पढ़ो","-");
-}
-
-function openClass(c){
-curClass = c; curSub = ""; curStep = 0;
-document.getElementById("topSub").textContent = c + " - सब्जेक्ट चुनो";
-var s = document.getElementById("subjectGrid");
-s.innerHTML = "";
-var keys = Object.keys(DATA[c]);
-var i, d;
-for(i=0;i<keys.length;i++){
-d = document.createElement("div");
-d.className = "card2";
-d.textContent = keys[i];
-(function(kk){ d.addEventListener("click", function(){ openSubject(kk); }); })(keys[i]);
-s.appendChild(d);
-}
-show("📚",c+" - सब्जेक्ट चुनो","नीचे से सब्जेक्ट दबाओ","जैसे - गणित, हिन्दी, विज्ञान","सब्जेक्ट चुनकर पढ़ाई शुरू करो","Class "+c);
-bolo(c+" क्लास में आपका स्वागत है। सब्जेक्ट चुनो।");
-document.getElementById("classGrid").scrollIntoView();
-}
-
-function openSubject(sub){
-curSub = sub; curStep = 0;
-curList = DATA[curClass][sub];
-dikhaoStep();
-}
-
-function dikhaoStep(){
-if(!curList || curList.length==0){ return; }
-if(curStep>=curList.length){curStep=0;}
-if(curStep<0){curStep=0;}
-var d = curList[curStep];
-show("📖",curClass+" - "+curSub+" - "+d[0],curClass+" की "+curSub+" पढ़ रहे हैं",d[1],d[2],"स्टेप "+(curStep+1)+" / "+curList.length+" | Class "+curClass+" | "+curSub);
-bolo(d[0]+"। "+d[1]+"।");
-}
-
-function agle(){ curStep = curStep + 1; dikhaoStep(); }
-function pichhe(){ curStep = curStep - 1; if(curStep<0){curStep=0;} dikhaoStep(); }
-
-function suno(){
-document.getElementById("status").textContent = "सुन रहा हूँ... बोलो";
-var R = window.SpeechRecognition || window.webkitSpeechRecognition;
-if(!R){ bolo("माइक नहीं चल रहा। नीचे लिखकर पूछो।"); return; }
-var r = new R(); r.lang = "hi-IN";
-r.onresult = function(e){ var s = e.results[0][0].transcript; document.getElementById("askInput").value = s; jawabDo(s); };
-r.onerror = function(){ bolo("सुन नहीं पाया। फिर से बोलो।"); };
-try{ r.start(); }catch(e){}
-}
-
-function jawabDo(q){
-var s = q.toLowerCase();
-var ans = "";
-if(s.indexOf("पहाड़ा")!==-1){ ans = "पहाड़ा मतलब एक ही संख्या को बार-बार जोड़ना। जैसे 2 का पहाड़ा - 2, 4, 6, 8, 10। 2 को 1 से 10 तक गुणा करते हैं। अब Class 4 में जाकर पहाड़ा वाला सब्जेक्ट खोलो, वहाँ पूरा पहाड़ा है।"; }
-else if(s.indexOf("गांधी")!==-1){ ans = "महात्मा गांधी ने सत्य और अहिंसा से देश को आजाद कराया। भारत 15 अगस्त 1947 को आजाद हुआ। गांधी जी को राष्ट्रपिता कहते हैं।"; }
-else if(s.indexOf("जोड़")!==-1 || s.indexOf("जोड")!==-1){ ans = "जोड़ मतलब मिलाना। जैसे तुम्हारे पास 2 टॉफी हैं, मैंने 3 और दीं, तो कुल 5 हो गईं। 2 + 3 = 5।"; }
-else if(s.indexOf("घटाव")!==-1){ ans = "घटाव मतलब कम करना। जैसे 5 टॉफी में से 2 खा लीं, तो बचीं 3। 5 - 2 = 3।"; }
-else if(s.indexOf("गुणा")!==-1){ ans = "गुणा मतलब बार-बार जोड़ना। जैसे 2 थैली में 3-3 आम हैं, तो कुल 6 आम। 2 x 3 = 6।"; }
-else if(s.indexOf("भाग")!==-1){ ans = "भाग मतलब बाँटना। जैसे 6 टॉफी 2 दोस्तों में बाँटीं, तो हर एक को 3-3 मिलीं। 6 / 2 = 3।"; }
-else if(s.indexOf("पृथ्वी")!==-1 || s.indexOf("धरती")!==-1){ ans = "पृथ्वी गोल है। पृथ्वी सूर्य के चारों तरफ घूमती है। इसीलिए दिन और रात होते हैं।"; }
-else if(s.indexOf("पानी")!==-1){ ans = "पानी से ही जीवन है। बिना पानी कोई नहीं जी सकता। पानी बचाओ, पानी को गंदा मत करो।"; }
-else if(s.indexOf("कंप्यूटर")!==-1){ ans = "कंप्यूटर एक मशीन है जो काम को तेज करती है। कंप्यूटर से पढ़ाई, नौकरी, सब होता है। माउस से क्लिक करते हैं, कीबोर्ड से लिखते हैं।"; }
-else if(s.indexOf("नौकरी")!==-1 || s.indexOf("करियर")!==-1){ ans = "नौकरी के लिए 3 चीजें चाहिए - कंप्यूटर चलाना, अंग्रेजी बोलना, और हिम्मत से इंटरव्यू देना। रोज थोड़ा-थोड़ा सीखो, नौकरी जरूर मिलेगी।"; }
-else if(s.indexOf("apple")!==-1 || s.indexOf("एप्पल")!==-1 || s.indexOf("सेब")!==-1){ ans = "A for Apple। एप्पल मतलब सेब। रोज एक सेब खाओ, सेहत अच्छी रहेगी।"; }
-else if(s.indexOf("नाम")!==-1){ ans = "मेरा नाम IIC टीचर है। मैं गाँव के बच्चों का टीचर हूँ। तुम्हारा नाम क्या है? बोलकर बताओ।"; }
-else if(s.indexOf("कौन")!==-1){ ans = "तुमने बहुत अच्छा सवाल पूछा। इस सवाल का जवाब तुम्हारी क्लास में है। ऊपर से अपनी क्लास चुनो, फिर सब्जेक्ट चुनो, वहाँ पूरा जवाब मिलेगा।"; }
-else { ans = "बहुत अच्छा सवाल पूछा बेटा - "+q+"। इसका जवाब है - रोज मेहनत करो, रोज पढ़ो। और इस सवाल का पूरा पाठ तुम्हारी क्लास में है। ऊपर से अपनी क्लास चुनो - नर्सरी से 12 तक - फिर सब्जेक्ट चुनो, वहाँ पूरा समझाया है।"; }
-document.getElementById("askAns").textContent = ans;
-bolo(ans);
-}
-
-document.getElementById("btnBack").addEventListener("click", showClasses);
-document.getElementById("btnNext").addEventListener("click", agle);
-document.getElementById("btnPrev").addEventListener("click", pichhe);
-document.getElementById("btnMic").addEventListener("click", suno);
-document.getElementById("btnAsk").addEventListener("click", function(){ var q=document.getElementById("askInput").value; if(q==""){ bolo("पहले सवाल लिखो या बोलकर पूछो।"); return; } jawabDo(q); });
-showClasses();
+// Splash 2 second
+setTimeout(()=>{ show('lang'); },2000);
 </script>
 </body>
 </html>
