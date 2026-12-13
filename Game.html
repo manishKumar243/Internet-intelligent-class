@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>खेलो - IIC School</title>
+<style>
+body{font-family:Arial;background:#FFF3CD;text-align:center;padding:20px}
+h1{color:#FF6B00}
+.box{background:white;padding:20px;border-radius:15px;max-width:400px;margin:auto;box-shadow:0 4px 10px #ccc}
+button{padding:15px 25px;font-size:20px;border:none;border-radius:10px;background:#FFD93D;margin:10px;cursor:pointer}
+#q{font-size:35px;margin:20px}
+#score{font-size:20px;color:green}
+.back{background:#2196F3;color:white;width:100%}
+</style>
+</head>
+<body>
+<h1>🎮 खेलो और सीखो</h1>
+<div class="box">
+<p id="score">स्कोर: 0</p>
+<p id="q">5 + 3 = ?</p>
+<div id="opt"></div>
+<p id="msg"></p>
+<button class="back" onclick="window.location.href='index.html'">⬅ होम पर जाओ</button>
+</div>
+
+<script>
+let score=0;
+let ans=0;
+function newQ(){
+let a=Math.floor(Math.random()*10)+1;
+let b=Math.floor(Math.random()*10)+1;
+ans=a+b;
+document.getElementById('q').innerText=a+" + "+b+" = ?";
+let opts=[ans, ans+1, ans+2];
+opts.sort(()=>Math.random()-0.5);
+let h="";
+opts.forEach(o=>{
+h+="<button onclick='check("+o+")'>"+o+"</button>";
+});
+document.getElementById('opt').innerHTML=h;
+}
+function check(n){
+if(n==ans){
+score++;
+document.getElementById('msg').innerText="🎉 सही जवाब! शाबाश!";
+}else{
+document.getElementById('msg').innerText="❌ गलत, फिर कोशिश करो!";
+}
+document.getElementById('score').innerText="स्कोर: "+score;
+if(n==ans) newQ();
+}
+newQ();
+</script>
+</body>
+</html>
