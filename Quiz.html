@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>क्विज़ - IIC School</title>
+<style>
+body{font-family:Arial;background:#E3F2FD;text-align:center;padding:20px}
+h1{color:#1565C0}
+.box{background:white;padding:20px;border-radius:15px;max-width:400px;margin:auto;box-shadow:0 4px 10px #ccc}
+button{padding:12px 20px;font-size:18px;border:none;border-radius:10px;background:#FFD93D;margin:8px;cursor:pointer;width:100%}
+.back{background:#2196F3;color:white}
+#q{font-size:22px;margin:20px}
+#score{font-size:18px;color:green}
+</style>
+</head>
+<body>
+<h1>🏆 मज़ेदार क्विज़</h1>
+<div class="box">
+<p id="score">स्कोर: 0 / 5</p>
+<p id="q"></p>
+<div id="opt"></div>
+<p id="msg"></p>
+<button class="back" onclick="window.location.href='index.html'">⬅ होम पर जाओ</button>
+</div>
+<script>
+let qs=[
+{q:"भारत की राजधानी क्या है?",o:["मुंबई","नई दिल्ली","कोलकाता","जयपुर"],a:1},
+{q:"2 + 5 = ?",o:["6","8","7","9"],a:2},
+{q:"सेब का रंग क्या होता है?",o:["नीला","हरा","लाल","काला"],a:2},
+{q:"हाथी के कितने पैर होते हैं?",o:["2","3","4","6"],a:2},
+{q:"सूरज किस दिशा से निकलता है?",o:["पश्चिम","उत्तर","दक्षिण","पूर्व"],a:3}
+];
+let i=0, score=0;
+function show(){
+if(i>=qs.length){
+document.getElementById('q').innerText="🎉 क्विज़ खत्म! तुम्हारा स्कोर: "+score+" / 5";
+document.getElementById('opt').innerHTML="<button onclick='location.reload()'>फिर से खेलो</button>";
+return;
+}
+document.getElementById('q').innerText=(i+1)+". "+qs[i].q;
+let h="";
+qs[i].o.forEach((op,idx)=>{
+h+="<button onclick='check("+idx+")'>"+op+"</button>";
+});
+document.getElementById('opt').innerHTML=h;
+document.getElementById('msg').innerText="";
+}
+function check(n){
+if(n==qs[i].a){score++; document.getElementById('msg').innerText="✅ सही जवाब!";}
+else{document.getElementById('msg').innerText="❌ गलत! सही था: "+qs[i].o[qs[i].a];}
+document.getElementById('score').innerText="स्कोर: "+score+" / 5";
+i++;
+setTimeout(show,1000);
+}
+show();
+</script>
+</body>
+</html>
